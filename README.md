@@ -9,6 +9,7 @@ index.html                             Portada del mòdul (entrada a tots els ma
 ensenyar-a-nedar/index.html            Ensenyar a nedar: tècnica dels quatre estils, etapes, jocs i seguretat
 habilitats-medi-terrestre/index.html   Habilitats al medi terrestre: habilitats motrius bàsiques, esports individuals i jocs
 ensenyar-atletisme/index.html          Ensenyar atletisme: proves, tècnica per fases, reglament, pista interactiva i jocs
+aigua-per-a-tothom/index.html          Aigua per a tothom: sessions aquàtiques per a poblacions diana, activitats i planificador
 fitxer-de-jocs/index.html              Fitxer de jocs: calaix A (aigua) i calaix T (terra)
 ```
 

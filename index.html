@@ -15,6 +15,7 @@
   --water:#1F7398; --water-soft:#D4E9F1; --pool:#BFE1EC;
   --mustard:#EFB84A; --mustard-ink:#3A2A05; --clay:#E8643C; --clay-ink:#FFFAF3;
   --athl:#3D4A9C; --athl-soft:#E1E2F3;
+  --aqua:#13807F;
   --track:#B04A2C; --grass:#CFE3C8; --lane:#C0573A;
   --shadow:0 1px 0 rgba(30,30,10,.05),0 10px 26px -14px rgba(30,30,10,.3);
   --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
@@ -27,6 +28,7 @@
     --water:#5DB0D4; --water-soft:#163B4B; --pool:#154559;
     --mustard:#D9A43C; --mustard-ink:#1D1500; --clay:#C9552F; --clay-ink:#FFF6EE;
     --athl:#A3A7EC; --athl-soft:#26294B;
+    --aqua:#5CC6C1;
     --track:#F0957A; --grass:#1F3A26; --lane:#8E3F2A;
     --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.7);
     color-scheme:dark;
@@ -37,6 +39,7 @@
   --water:#5DB0D4; --water-soft:#163B4B; --pool:#154559;
   --mustard:#D9A43C; --mustard-ink:#1D1500; --clay:#C9552F; --clay-ink:#FFF6EE;
     --athl:#A3A7EC; --athl-soft:#26294B;
+    --aqua:#5CC6C1;
     --track:#F0957A; --grass:#1F3A26; --lane:#8E3F2A;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.7);
   color-scheme:dark;
@@ -61,6 +64,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,7vw,4.6re
 .card.jocs{--accent:var(--clay)}
 .card.terra{--accent:var(--track)}
 .card.atle{--accent:var(--athl)}
+.card.aigua{--accent:var(--aqua)}
 .art{display:block;aspect-ratio:400/150;max-height:190px;overflow:hidden}
 .art svg{display:block;width:100%;height:100%}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1;border-top:6px solid var(--accent)}
@@ -80,6 +84,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem,7vw,4.6re
 .card.jocs .btn.main{--on:var(--clay-ink)}
 .card.terra .btn.main{--on:var(--bg)}
 .card.atle .btn.main{--on:var(--bg)}
+.card.aigua .btn.main{--on:var(--bg)}
 .btn .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
 
 .soon{margin-top:20px;border:1.5px dashed var(--line);border-radius:16px;padding:18px 22px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
@@ -94,7 +99,7 @@ footer{margin-top:48px;padding-block:22px calc(32px + env(safe-area-inset-bottom
 <header class="wrap">
   <div class="eyebrow">CFGS Ensenyament i Animació Socioesportiva</div>
   <h1>Esports Individuals</h1>
-  <p class="lede">Materials del mòdul per preparar i dirigir sessions: la natació, les habilitats motrius al medi terrestre, l’atletisme i un fitxer de jocs per a l’aigua i per a terra.</p>
+  <p class="lede">Materials del mòdul per preparar i dirigir sessions: la natació, les habilitats motrius al medi terrestre, l’atletisme, sessions aquàtiques per a diferents poblacions i un fitxer de jocs per a l’aigua i per a terra.</p>
 </header>
 
 <main class="wrap">
@@ -246,6 +251,42 @@ footer{margin-top:48px;padding-block:22px calc(32px + env(safe-area-inset-bottom
         </ul>
         <div class="go">
           <a class="btn main" href="ensenyar-atletisme/index.html">Entrar →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card aigua">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="150" fill="var(--pool)"/>
+          <g stroke="var(--surface)" stroke-width="1" opacity=".35">
+            <path d="M0 30H400M0 60H400M0 90H400M0 120H400"/>
+            <path d="M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150M320 0V150M360 0V150"/>
+          </g>
+          <g fill="none" stroke="var(--aqua)" stroke-width="3" opacity=".55">
+            <path d="M20 118q20 -10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>
+          </g>
+          <circle cx="70" cy="62" r="12" fill="#C9702A"/><circle cx="90" cy="70" r="6" fill="var(--mustard)"/>
+          <circle cx="140" cy="48" r="11" fill="#2E8C78"/>
+          <circle cx="200" cy="70" r="12" fill="#A9458F"/>
+          <circle cx="260" cy="46" r="11" fill="#4A4F9C"/>
+          <circle cx="310" cy="72" r="12" fill="#2272A3"/>
+          <circle cx="360" cy="50" r="11" fill="#8A6A12"/>
+          <path d="M340 64h40" stroke="var(--clay)" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="tag">Poblacions diana</span>
+        <h2><a href="aigua-per-a-tothom/index.html">Aigua per a tothom</a></h2>
+        <p>Sessions lúdiques i recreatives al medi aquàtic per a nadons, infants, embarassades, persones estressades, persones amb obesitat i gent gran.</p>
+        <ul class="feat">
+          <li>6 poblacions</li>
+          <li>Beneficis de l’aigua</li>
+          <li>Banc d’activitats</li>
+          <li>Dissenya una sessió</li>
+        </ul>
+        <div class="go">
+          <a class="btn main" href="aigua-per-a-tothom/index.html">Entrar →</a>
         </div>
       </div>
     </article>

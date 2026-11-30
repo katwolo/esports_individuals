@@ -1,0 +1,2131 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aigua per a tothom</title>
+<meta name="description" content="Sessions lúdiques i recreatives al medi aquàtic per a nadons, infants, embarassades, persones estressades, persones amb obesitat i gent gran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+/* Layout: la mateixa estructura d'app que Ensenyar a nedar (menú lateral, vistes per seccions i cercador), amb paleta turquesa i un color per a cada població. */
+:root{
+  --bg:#F1F6F7; --surface:#FFFFFF; --surface-2:#E6EFF2; --ink:#12303F; --muted:#4F6C7B; --line:#C9DAE0;
+  --water:#1F7398; --water-strong:#155A78; --water-soft:#D4E9F1; --on-water:#FFFFFF;
+  --rope:#E0A126; --rope-soft:#F6E5BC; --rope-ink:#33250A;
+  --ok:#23775B; --ok-soft:#DBEEE6; --bad:#B0432C; --bad-soft:#F5E1DB;
+  --hot:#C2562B; --hot-soft:#F7E0D4; --cold:#2F6FB3; --cold-soft:#DCE8F6;
+  --e1:#2E8C78; --e1-soft:#D8EEE8; --e2:#2272A3; --e2-soft:#D6E8F3; --e3:#4A4F9C; --e3-soft:#E1E2F3;
+  --pool:#BFE1EC; --tile:#FFFFFF; --tile-op:.45; --lane-mark:#1C4558; --deck:#E2EBEE;
+  --fig:#1D4458; --fig-far:#86A8B7;
+  --shadow:0 1px 2px rgba(18,48,63,.06), 0 6px 20px rgba(18,48,63,.06);
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-data:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1A21; --surface:#122631; --surface-2:#18323F; --ink:#E2EDF1; --muted:#9AB3BF; --line:#27424F;
+    --water:#5DB0D4; --water-strong:#8CCAE5; --water-soft:#163B4B; --on-water:#06202B;
+    --rope:#E8B24A; --rope-soft:#3B3017; --rope-ink:#1E1503;
+    --ok:#6CCBA6; --ok-soft:#173A2E; --bad:#EE8F77; --bad-soft:#3A2019;
+    --hot:#F09A73; --hot-soft:#3D2418; --cold:#7FB4EA; --cold-soft:#18304A;
+    --e1:#5EC2AA; --e1-soft:#173C34; --e2:#5DAAD8; --e2-soft:#163447; --e3:#A3A7EC; --e3-soft:#26294B;
+    --pool:#154559; --tile:#FFFFFF; --tile-op:.07; --lane-mark:#06161D; --deck:#18323F;
+    --fig:#D8E9F0; --fig-far:#6D91A2;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A21; --surface:#122631; --surface-2:#18323F; --ink:#E2EDF1; --muted:#9AB3BF; --line:#27424F;
+  --water:#5DB0D4; --water-strong:#8CCAE5; --water-soft:#163B4B; --on-water:#06202B;
+  --rope:#E8B24A; --rope-soft:#3B3017; --rope-ink:#1E1503;
+  --ok:#6CCBA6; --ok-soft:#173A2E; --bad:#EE8F77; --bad-soft:#3A2019;
+  --hot:#F09A73; --hot-soft:#3D2418; --cold:#7FB4EA; --cold-soft:#18304A;
+  --e1:#5EC2AA; --e1-soft:#173C34; --e2:#5DAAD8; --e2-soft:#163447; --e3:#A3A7EC; --e3-soft:#26294B;
+  --pool:#154559; --tile:#FFFFFF; --tile-op:.07; --lane-mark:#06161D; --deck:#18323F;
+  --fig:#D8E9F0; --fig-far:#6D91A2;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--water)}
+a:hover{color:var(--water-strong)}
+:focus-visible{outline:3px solid var(--rope);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.82rem;color:var(--muted)}
+.prose{max-width:68ch}
+.prose p+p{margin-top:.8em}
+.muted{color:var(--muted)}
+.comp-grid>*,.sess-grid>*,.fig-row>*,.cols>*,.hero .wrap>*{min-width:0}
+.src{font-size:.85rem;color:var(--muted);margin-top:.9rem}
+.num{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+
+/* Capçalera */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:58px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-left:auto;padding-block:8px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--font-data);font-weight:600;font-size:.95rem;letter-spacing:.03em;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a.on{color:var(--ink);background:var(--water-soft)}
+@media (max-width:720px){.top .wrap{flex-wrap:wrap;gap:0;padding-block:6px}.brand{padding-top:4px}.nav{margin-left:0;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}}
+
+/* Surada (separador) */
+.rope{height:6px;border-radius:3px;margin:0;border:0;
+  background:
+    linear-gradient(90deg,var(--rope) 0 12%,transparent 12% 88%,var(--rope) 88%),
+    repeating-linear-gradient(90deg,var(--water) 0 14px,var(--surface) 14px 28px);}
+
+/* Inici */
+.hero{padding-block:48px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.4rem);letter-spacing:-.025em;margin-top:.4rem}
+.hero .lede{font-size:1.2rem;margin-top:1.1rem;max-width:34ch}
+.hero .meta{margin-top:1rem;font-size:.95rem;color:var(--muted);max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:700;font-size:1rem;padding:11px 18px;border-radius:999px;text-decoration:none;border:1.5px solid var(--water);color:var(--water);background:transparent}
+.btn.primary{background:var(--water);color:var(--on-water)}
+.btn:hover{background:var(--water-strong);border-color:var(--water-strong);color:var(--on-water)}
+.pool-box{min-width:0}
+.pool{width:100%;height:auto;display:block}
+.pool .lane-hit{fill:var(--water);opacity:0;transition:opacity .2s}
+.pool a:hover .lane-hit,.pool a:focus-visible .lane-hit{opacity:.16}
+.pool a{outline:none}
+.pool a:focus-visible .lane-label{text-decoration:underline}
+.pool .lane-label{font-family:var(--font-display);font-weight:700;font-size:17px;fill:var(--ink)}
+.pool .blk text,.pool .tick{font-family:var(--font-data);font-weight:600;font-size:13px}
+.pool .blk text{fill:var(--ink);text-anchor:middle}
+.pool .tick{fill:var(--muted);text-anchor:middle}
+.pool .glyph path,.pool .glyph line,.pool .glyph polyline{stroke:var(--fig);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pool .glyph ellipse{fill:var(--fig)}
+.pool .glyph circle{fill:var(--rope)}
+.pool .sw{animation:drift 7s ease-in-out infinite alternate}
+.pool .sw.b{animation-duration:9s;animation-delay:-3s}
+.pool .sw.c{animation-duration:11s;animation-delay:-5s}
+.pool .sw.d{animation-duration:8s;animation-delay:-1s}
+@keyframes drift{from{transform:translateX(-28px)}to{transform:translateX(46px)}}
+@media (prefers-reduced-motion: reduce){.pool .sw{animation:none}}
+.pool-cap{font-size:.88rem;color:var(--muted);margin-top:.7rem}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero{padding-block:32px 40px}}
+
+/* Seccions */
+section{scroll-margin-top:78px}
+.sec{padding-block:64px}
+.sec-head{display:grid;gap:.55rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.8rem,3.8vw,2.55rem)}
+.sec-head p{max-width:66ch;color:var(--muted);font-size:1.08rem}
+.alt{background:var(--surface)}
+@media (max-width:600px){.sec{padding-block:44px}}
+
+/* Competència */
+.comp-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+@media (max-width:860px){.comp-grid{grid-template-columns:1fr}}
+.callout{border-radius:var(--radius);background:var(--water-soft);padding:20px 22px;margin-top:1.4rem}
+.callout h3{font-size:1.1rem;margin-bottom:.4rem}
+.comp-groups{display:grid;gap:18px}
+.comp-group h3{font-family:var(--font-data);font-weight:600;font-size:.9rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.55rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.95rem}
+.alt .chips li{background:var(--bg)}
+
+/* Etapes */
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:960px){.stages{grid-template-columns:1fr}}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 24px;display:grid;gap:14px;align-content:start;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.stage.s1{--c:var(--e1)} .stage.s2{--c:var(--e2)} .stage.s3{--c:var(--e3)}
+.stage-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stage-age{font-family:var(--font-data);font-weight:600;font-size:2.6rem;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.stage-age small{font-size:1rem;margin-left:4px;color:var(--muted)}
+.stage h3{font-size:1.25rem}
+.stage h4{font-family:var(--font-data);font-weight:600;font-size:.86rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.3rem}
+.stage ul{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:.98rem}
+.stage .goal{font-size:1rem}
+.checks{list-style:none;padding:0!important}
+.checks li{position:relative;padding-left:24px}
+.checks li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border-radius:3px;border:2px solid var(--c)}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin-top:2.4rem;list-style:none;padding:0}
+@media (max-width:860px){.principles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.principles{grid-template-columns:1fr}}
+.principles li{border-top:2px solid var(--line);padding-top:12px}
+.principles b{display:block;font-family:var(--font-display);font-size:1.05rem;margin-bottom:.25rem}
+.principles span{font-size:.97rem;color:var(--muted)}
+
+/* Estils */
+.order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 2rem}
+@media (max-width:700px){.order{grid-template-columns:1fr 1fr}}
+.order li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.order .num{font-size:1.5rem;font-weight:600;color:var(--water);line-height:1}
+.order b{display:block;font-family:var(--font-display);margin-top:4px}
+.order span{font-size:.9rem;color:var(--muted)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-family:var(--font-display);font-size:1rem;background:var(--surface-2)}
+thead th a{color:var(--ink);text-decoration-color:var(--water);text-underline-offset:3px}
+tbody th{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.cmp{min-width:760px}
+.cmp td{min-width:150px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2.6rem;padding:6px;background:var(--surface-2);border-radius:16px;width:fit-content;max-width:100%}
+.tab{appearance:none;border:0;background:transparent;color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:1.05rem;padding:10px 18px;border-radius:11px;cursor:pointer;display:grid;text-align:left;line-height:1.15}
+.tab small{font-family:var(--font-data);font-weight:500;font-size:.8rem;letter-spacing:.04em;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--surface);box-shadow:var(--shadow)}
+.tab[aria-selected="true"] small{color:var(--water)}
+@media (max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+.panel{margin-top:22px;scroll-margin-top:84px}
+.panel-head{display:grid;gap:.5rem;margin-bottom:1.4rem}
+.panel-head h3{font-size:clamp(1.7rem,3.2vw,2.2rem)}
+.tagline{font-family:var(--font-data);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--water);font-size:.92rem}
+.fig-row{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.fig-row{grid-template-columns:1fr}}
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{font-size:.85rem;color:var(--muted);padding:6px 6px 2px}
+.fig .limb{fill:none;stroke:var(--fig);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.fig .limb.far{stroke:var(--fig-far)}
+.fig .torso{fill:none;stroke:var(--fig);stroke-width:19;stroke-linecap:round}
+.fig .head{fill:var(--fig)}
+.fig .cap{fill:var(--rope)}
+.fig .wbg{fill:var(--water-soft)}
+.fig .wover{fill:var(--water);opacity:.14}
+.fig .surface{fill:none;stroke:var(--water);stroke-width:2.5}
+.fig .guide{fill:none;stroke:var(--water);stroke-width:2;stroke-dasharray:4 6;opacity:.8}
+.fig .sep{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.mk circle{fill:var(--rope)}
+.mk text{fill:var(--rope-ink);font-family:var(--font-data);font-weight:600;font-size:15px;text-anchor:middle;dominant-baseline:central}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.98rem}
+.mk-n{width:24px;height:24px;border-radius:50%;background:var(--rope);color:var(--rope-ink);font-family:var(--font-data);font-weight:600;display:grid;place-items:center;font-size:.9rem;margin-top:1px}
+.kick-caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 6px 2px;font-size:.82rem;color:var(--muted);text-align:center}
+.kick-caps b{display:block;font-family:var(--font-data);color:var(--ink);font-size:.9rem}
+
+.phases{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:ph;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.phases li{padding:14px 16px;border-right:1px solid var(--line);counter-increment:ph;font-size:.93rem}
+.phases li:last-child{border-right:0}
+.phases li b{display:block;font-family:var(--font-display);font-size:1rem;margin-bottom:.25rem}
+.phases li b::before{content:counter(ph);font-family:var(--font-data);color:var(--water);margin-right:8px;font-size:1.05rem}
+@media (max-width:900px){.phases{grid-template-columns:1fr}.phases li{border-right:0;border-bottom:1px solid var(--line)}.phases li:last-child{border-bottom:0}}
+.phase-note{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.block h4{font-size:1.1rem;margin-bottom:.45rem}
+.block p{font-size:.98rem}
+
+.rules{background:var(--rope-soft);border-radius:var(--radius);padding:18px 20px;margin-top:22px}
+.rules h4{font-size:1.1rem}
+.rules .label{color:var(--ink);opacity:.8}
+.rules ul{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:.96rem}
+.art{font-family:var(--font-data);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.new{display:inline-block;font-family:var(--font-data);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:var(--water);color:var(--on-water);border-radius:4px;padding:0 6px;margin-right:4px}
+@media (max-width:480px){.rules li{grid-template-columns:1fr;gap:0}}
+
+.sub{font-size:1.25rem;margin:34px 0 12px}
+.errors{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.errors li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.errors li:last-child{border-bottom:0}
+.errors .what b{display:block;font-weight:700}
+.errors .what span{font-size:.9rem;color:var(--muted)}
+.errors .fix{font-size:.96rem;padding-left:16px;border-left:3px solid var(--ok)}
+.errors .head{background:var(--surface-2);padding-block:8px}
+.errors .head span{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted)}
+@media (max-width:640px){.errors li{grid-template-columns:1fr;gap:6px}.errors .head{display:none}}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:st}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);counter-increment:st;align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);font-family:var(--font-data);font-weight:600;font-size:1.35rem;color:var(--water);line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}
+.steps .stg{margin-right:8px}
+
+.stg{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-data);font-weight:600;font-size:.82rem;letter-spacing:.03em;padding:1px 9px 1px 7px;border-radius:999px;color:var(--ink);background:var(--c-soft);white-space:nowrap;vertical-align:1px;font-variant-numeric:tabular-nums}
+.stg::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.stg.s1{--c:var(--e1);--c-soft:var(--e1-soft)} .stg.s2{--c:var(--e2);--c-soft:var(--e2-soft)} .stg.s3{--c:var(--e3);--c-soft:var(--e3-soft)}
+
+/* Jocs */
+.filters{display:grid;gap:12px;margin-bottom:22px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.frow .label{min-width:72px}
+.fchip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:.93rem;padding:6px 13px;border-radius:999px;cursor:pointer}
+.fchip:hover{border-color:var(--water)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{font-size:.92rem;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;display:grid;gap:9px;align-content:start}
+.game h3{font-size:1.2rem}
+.game-tags{display:flex;flex-wrap:wrap;gap:6px}
+.obj{font-family:var(--font-data);font-weight:500;font-size:.82rem;letter-spacing:.03em;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.game p{font-size:.95rem}
+.game .lbl{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;color:var(--muted);margin-right:6px}
+.game .key{border-top:1px dashed var(--line);padding-top:9px}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--muted)}
+
+/* Sessió */
+.sess-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:30px;align-items:start}
+@media (max-width:900px){.sess-grid{grid-template-columns:minmax(0,1fr)}}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:pt}
+.parts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:pt}
+.alt .parts li{background:var(--bg)}
+.parts b{font-family:var(--font-display);font-size:1.05rem}
+.parts b::before{content:counter(pt) ".";font-family:var(--font-data);color:var(--water);margin-right:8px}
+.parts p{font-size:.95rem;margin-top:.2rem}
+.tips{margin:22px 0 0;padding-left:1.1rem;display:grid;gap:6px;font-size:.97rem}
+.ex-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:10px}
+.ex-head h3{font-size:1.25rem}
+.sess td:first-child{white-space:nowrap;font-family:var(--font-data);font-weight:600;font-variant-numeric:tabular-nums;color:var(--water)}
+.sess td:last-child{color:var(--muted);font-size:.9rem}
+.sess{min-width:560px}
+
+/* Seguretat */
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+@media (max-width:900px){.safe{grid-template-columns:1fr 1fr}}
+@media (max-width:580px){.safe{grid-template-columns:1fr}}
+.safe li{border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;background:var(--surface)}
+.alt .safe li{background:var(--bg)}
+.safe h3{font-size:1.1rem;margin-bottom:.35rem}
+.safe p{font-size:.96rem}
+
+/* Vocabulari */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin:0}
+@media (max-width:760px){.gloss{grid-template-columns:1fr}}
+.gloss div{padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.gloss dt{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.gloss dt span{font-family:var(--font-data);font-weight:500;font-size:.9rem;color:var(--muted);margin-left:8px;letter-spacing:.02em}
+.gloss dd{margin:.15rem 0 0;font-size:.96rem}
+
+/* Fonts */
+.refs{margin:0;padding-left:1.3rem;display:grid;gap:9px;font-size:.95rem;max-width:90ch}
+.refs li::marker{font-family:var(--font-data);color:var(--muted)}
+.refs a{overflow-wrap:anywhere}
+.refs .note{color:var(--muted)}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+
+/* Propietats de l'aigua */
+.aq-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 30px}
+@media (max-width:860px){.aq-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.aq-facts{grid-template-columns:1fr}}
+.aq-facts li{border-top:2px solid var(--water);padding-top:12px;display:grid;gap:4px;align-content:start}
+.aq-n{font-family:var(--font-data);font-weight:600;font-size:2.1rem;line-height:1;color:var(--water);font-variant-numeric:tabular-nums}
+.aq-facts b{font-family:var(--font-display);font-size:1.05rem}
+.aq-facts li>span:last-child{font-size:.95rem;color:var(--muted)}
+.aq-h3{font-size:clamp(1.45rem,2.8vw,1.85rem);margin:3.2rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.aq-h4{font-size:1.15rem;margin:0 0 .65rem}
+.aq-first{margin-top:0}
+.aq-mt{margin-top:1.8rem}
+.aq-quote{margin:0 0 1.2rem;padding:4px 0 4px 18px;border-left:4px solid var(--water);max-width:64ch}
+.aq-quote p{font-size:1.1rem;font-style:italic}
+.aq-quote cite{display:block;margin-top:.35rem;font-style:normal;font-family:var(--font-data);font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
+.aq-fig{max-width:640px;margin:1.4rem 0 0}
+.caps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aq-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start;margin-top:1.8rem}
+@media (max-width:900px){.aq-split{grid-template-columns:minmax(0,1fr)}}
+.aq-list{margin:0;padding-left:1.1rem;display:grid;gap:7px;font-size:.98rem}
+.aq-list.pro li::marker{color:var(--ok)}
+.aq-list.con li::marker{color:var(--bad)}
+.aq-legend{margin-top:14px}
+.aq-types{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.aq-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.aq-types{grid-template-columns:1fr}}
+.aq-types li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:grid;gap:3px;align-content:start;font-size:.93rem}
+.aq-types b{font-family:var(--font-display);font-size:1rem}
+.aq-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:1.2rem}
+@media (max-width:760px){.aq-two{grid-template-columns:1fr}}
+.aq-vel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 20px;display:grid;gap:12px;align-content:start}
+.aq-vel p{font-size:.95rem}
+.aq-vel input[type="range"]{width:100%;accent-color:var(--water);margin:0}
+.aq-out{display:flex;flex-wrap:wrap;gap:30px}
+.aq-out .num{display:block;font-size:2.2rem;font-weight:600;line-height:1;color:var(--ink)}
+.aq-out small{font-family:var(--font-data);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--muted)}
+.aq-bars{display:grid;gap:8px}
+.aq-bar{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.aq-bar .trk{display:block;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+.aq-bar i{display:block;height:100%;border-radius:7px;background:var(--water);transition:width .2s ease}
+.aq-bar.r i{background:var(--hot)}
+@media (prefers-reduced-motion: reduce){.aq-bar i{transition:none}}
+.aq-note{font-size:.85rem;color:var(--muted)}
+.tscale{display:grid;gap:10px;margin-top:1.6rem}
+.trow{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:18px;align-items:center}
+.tlab b{display:block;font-size:.96rem}
+.tlab span{font-size:.84rem;color:var(--muted)}
+.ttrack{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,var(--cold-soft),var(--surface-2) 55%,var(--hot-soft))}
+.ttrack::after{content:"";position:absolute;top:-5px;bottom:-5px;left:calc((37 - 10) / 32 * 100%);border-left:2px dotted var(--ink);opacity:.45}
+.tbar{position:absolute;top:4px;bottom:4px;border-radius:7px;left:calc((var(--a) - 10) / 32 * 100%);width:calc((var(--b) - var(--a)) / 32 * 100%);background:var(--water)}
+.tbar.cold{background:var(--cold)}
+.tbar.hot{background:var(--hot)}
+.tmax{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--water);border:3px solid var(--surface);left:calc((var(--a) - 10) / 32 * 100%)}
+.tmax::before{content:"";position:absolute;right:100%;top:50%;width:46px;height:4px;margin-top:-2px;background:linear-gradient(90deg,transparent,var(--water))}
+.taxis{position:relative;height:18px}
+.taxis span{position:absolute;left:calc((var(--a) - 10) / 32 * 100%);transform:translateX(-50%);font-family:var(--font-data);font-weight:600;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){.trow{grid-template-columns:minmax(0,1fr);gap:4px}.taxis-row>div:first-child{display:none}}
+.aq-tc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:1.8rem}
+@media (max-width:760px){.aq-tc{grid-template-columns:1fr}}
+.aq-t{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--radius);padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+.aq-t.hot{--c:var(--hot)}
+.aq-t.cold{--c:var(--cold)}
+.aq-t h4{font-size:1.25rem}
+.aq-sub{font-family:var(--font-data);font-weight:600;font-size:.98rem;color:var(--c)}
+.aq-t .lbl{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--muted);margin-top:6px}
+.aq-norm li{grid-template-columns:136px minmax(0,1fr)}
+@media (max-width:480px){.aq-norm li{grid-template-columns:1fr}}
+.aq-ben{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.aq-ben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.aq-ben{grid-template-columns:1fr}}
+.aq-ben li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.aq-ben h4{font-size:1.12rem}
+.aq-ben p{font-size:.95rem}
+.aq-ben .ev{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.aq-ben .ev b{font-family:var(--font-data);font-weight:600;font-size:1.06rem;color:var(--water);font-variant-numeric:tabular-nums}
+.fig .floor{stroke:var(--muted);stroke-width:2}
+.fig .pct{font-family:var(--font-data);font-weight:600;font-size:24px;fill:var(--ink);text-anchor:middle}
+.fig .arl{fill:none;stroke-width:3.5;stroke-linecap:round}
+.fig .arl.up{stroke:var(--water)}
+.fig .arl.dn{stroke:var(--hot)}
+.fig .arh.up{fill:var(--water)}
+.fig .arh.dn{fill:var(--hot)}
+.fig .pt{fill:var(--surface);stroke-width:3}
+.fig .pt.up{stroke:var(--water)}
+.fig .pt.dn{stroke:var(--hot)}
+.fig .rot{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:5 5}
+.fig .rot-h{fill:var(--muted)}
+.fig .dim{fill:none;stroke:var(--ink);stroke-width:1.8}
+.fig .dimx{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 4;opacity:.6}
+
+/* Botó de tema */
+.theme-btn{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme-btn:hover{border-color:var(--water);color:var(--water)}
+.theme-btn span{display:grid}
+.theme-btn svg{width:20px;height:20px;display:block}
+@media (max-width:720px){.theme-btn{order:2;margin-left:auto;width:36px;height:36px}.nav{order:3}}
+
+/* ===== Estructura d'app: vistes, menú lateral, barra inferior i cercador ===== */
+.top .wrap{max-width:1400px}
+main > hr.rope{display:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1400px;margin:0 auto}
+main{min-width:0}
+.side{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 58px - env(safe-area-inset-top,0px));overflow-y:auto;padding:22px 14px 32px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);display:grid;gap:16px;align-content:start}
+.side a{display:block;padding:7px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.3}
+.side a:hover{background:var(--surface-2)}
+.side a[aria-current="page"]{background:var(--water-soft);font-weight:700}
+.side a.side-sub{padding-left:24px;font-size:.93rem}
+.side-home{font-family:var(--font-display);font-weight:700}
+.side a.side-mod{font-family:var(--font-data);font-weight:600;font-size:.9rem;letter-spacing:.03em;color:var(--muted);border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;padding-bottom:10px}
+.side a.side-mod:hover{color:var(--water)}
+.side-g{display:grid;gap:2px}
+.side-h{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;color:var(--muted);padding:0 12px 4px}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(6,20,27,.45)}
+.q-trigger{flex:1;max-width:440px;margin-left:auto;display:flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+.q-trigger:hover{border-color:var(--water)}
+.q-trigger span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-trigger svg,.hs-field svg,.sbox svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.q-trigger kbd{font-family:var(--font-data);font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--muted)}
+.tabbar{display:none}
+@media (max-width:999px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;z-index:40;width:min(320px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  .q-trigger{display:none}
+  .theme-btn{margin-left:auto}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .tabbar a,.tabbar button{appearance:none;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font:inherit;font-family:var(--font-data);font-weight:600;font-size:.78rem;letter-spacing:.03em;cursor:pointer}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar .on{color:var(--water)}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion: reduce){.side{transition:none}}
+
+/* Inici */
+.hsearch{margin-top:1.6rem;display:grid;gap:8px;max-width:520px}
+.hs-field{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border:2px solid var(--water);border-radius:14px;background:var(--surface);color:var(--muted)}
+.hs-field:focus-within{box-shadow:0 0 0 4px var(--water-soft)}
+.hs-field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;outline:none}
+.tiles-h{font-size:1.4rem;margin:8px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.tiles{grid-template-columns:1fr}}
+.tile{display:grid;gap:5px;align-content:start;padding:16px 18px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}
+.tile:hover{border-color:var(--water);box-shadow:var(--shadow)}
+.tile b{font-family:var(--font-display);font-size:1.15rem;line-height:1.2}
+.tile>span:last-child{font-size:.92rem;color:var(--muted)}
+.hero{padding-block:40px 48px}
+.hero > .wrap + .wrap{margin-top:36px}
+.hero .wrap.tiles-wrap{display:block}
+
+/* Resultats de cerca */
+.res{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.res:empty{display:none}
+.res a,.res button.more{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;border:0;background:none;font:inherit;cursor:pointer}
+.res a:hover,.res a.on{background:var(--surface-2)}
+.rp{display:block;font-family:var(--font-data);font-weight:600;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--water)}
+.rt{display:block;font-weight:700}
+.rs{display:block;font-size:.9rem;color:var(--muted)}
+.res mark{background:var(--rope-soft);color:inherit;border-radius:3px;padding:0 1px}
+.res button.more{color:var(--water);font-weight:700}
+.hsearch .res{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+.sov{position:fixed;inset:0;z-index:50;background:rgba(6,20,27,.5);display:grid;justify-items:center;align-items:start;padding:calc(8vh + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.sov-panel{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--bg);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.sbox{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.1rem;outline:none}
+.sclose{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.sres-wrap{overflow-y:auto;padding:8px}
+.scount{font-size:.88rem;color:var(--muted);padding:4px 12px 8px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+@media (max-width:600px){.sov{padding:0}.sov-panel{width:100%;height:100%;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--rope)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion: reduce){.flash{animation:none;outline:3px solid var(--rope);outline-offset:3px}}
+
+/* Pestanyes internes de cada estil */
+.subtabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:4px 0 22px;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+.subtab small{font-family:var(--font-data);font-weight:600;font-size:.82rem;margin-left:6px;color:var(--muted)}
+.subtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--water)}
+.subpanel > h4.sub{display:none}
+.subpanel > .rules{margin-top:0}
+
+/* Apartats i navegació entre vistes */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-.6rem 0 2rem}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:3.2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.pg{display:grid;gap:2px;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.pg:hover{border-color:var(--water)}
+.pg small{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;color:var(--muted)}
+.pg b{font-family:var(--font-display)}
+.pg.next{margin-left:auto;text-align:right}
+/* Banc de jocs: filtres combinables i esquema de cada joc */
+.jf{display:grid;gap:12px;margin-bottom:22px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.alt .jf{background:var(--bg)}
+.jf-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.jf-search{flex:1 1 280px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted);min-width:0}
+.jf-search:focus-within{border-color:var(--water);box-shadow:0 0 0 3px var(--water-soft)}
+.jf-search svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.jf-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;outline:none}
+.jf-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.93rem;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.jf-btn:hover{border-color:var(--water)}
+.jf-btn[aria-expanded="true"]{background:var(--water-soft);border-color:var(--water)}
+.jf-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--water);color:var(--on-water);font-family:var(--font-data);font-size:.8rem}
+.jf-extra{display:grid;gap:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.jf .frow .label{min-width:92px}
+.fchip .fc{font-family:var(--font-data);font-size:.8rem;color:var(--muted);margin-left:2px;font-variant-numeric:tabular-nums}
+.fchip[aria-pressed="true"] .fc{color:inherit;opacity:.75}
+.fchip.zero{opacity:.45}
+.jf-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-top:4px}
+.jf-bar .count{margin:0}
+.jf-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){.jf{padding:12px}.jf .frow .label{min-width:100%}}
+.empty .jf-btn{margin-left:8px}
+
+.game{overflow:hidden}
+.jg-fig{margin:-18px -18px 2px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.jg-fig svg{display:block;width:100%;height:auto}
+.jg-leg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 14px 9px;font-size:.78rem;line-height:1.3;color:var(--muted);background:var(--surface)}
+.jg-leg span{display:inline-flex;align-items:center;gap:5px}
+.jg-leg svg{width:auto;height:15px;flex:none;overflow:visible}
+.jg-cap{font-size:.86rem;color:var(--muted);margin-top:-2px}
+.jg-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-data);font-weight:600;font-size:.88rem;letter-spacing:.03em;color:var(--muted)}
+.jg-meta span{display:inline-flex;align-items:center;gap:6px}
+.jg-int{display:inline-flex;gap:2px}
+.jg-int i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.jg-int i.on{background:var(--water)}
+
+.jg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.jg-ahp{fill:var(--ink);opacity:.8}
+.jg-ahpb{fill:var(--e1)}
+.jg-edge{stroke:var(--muted);stroke-width:2;opacity:.5}
+.jg-bord{fill:var(--muted);font:600 10px var(--font-data);letter-spacing:.14em}
+.jg-court{fill:none;stroke:var(--surface);stroke-width:3}
+.jg-k{fill:var(--fig);stroke:var(--surface);stroke-width:2}
+.jg-k.x{fill:var(--rope)}
+.jg-k.a{fill:var(--e3)}
+.jg-k.b{fill:var(--hot)}
+.jg-k.l{fill:var(--ok)}
+.jg-kt{fill:var(--surface);font:600 9.5px var(--font-data);text-anchor:middle;dominant-baseline:central}
+.jg-k.x+.jg-kt{fill:var(--rope-ink)}
+.jg-tail{fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linecap:round}
+.jg-t{fill:var(--water)}
+.jg-tt{fill:var(--on-water);font:700 11px var(--font-data);text-anchor:middle;dominant-baseline:central}
+.jg-a{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.jg-a.d{stroke-dasharray:5 5}
+.jg-a.b{stroke:var(--e1);stroke-dasharray:2 5;stroke-width:2.4;opacity:1}
+.jg-link{fill:none;stroke:var(--fig);stroke-width:3;opacity:.6}
+.jg-ball{fill:var(--rope);stroke:var(--ink);stroke-width:1}
+.jg-cone{fill:var(--hot);stroke:var(--surface);stroke-width:1}
+.jg-hoop{fill:none;stroke:var(--e2);stroke-width:3}
+.jg-ring{fill:none;stroke:var(--rope);stroke-width:3}
+.jg-board{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.jg-noodle{stroke:var(--e1);stroke-width:7;stroke-linecap:round;opacity:.85}
+.jg-mat{fill:var(--mat,#D8E6F2);stroke:var(--muted);stroke-width:1}
+.jg-wedge{fill:none;stroke:var(--muted);stroke-width:1.5}
+.jg-bench{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.jg-bar{stroke:var(--muted);stroke-width:1.2}
+.jg-rope{fill:none;stroke:var(--rope);stroke-width:3.5;stroke-linecap:round}
+.jg-pin{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.jg-tg1{fill:var(--hot)} .jg-tg2{fill:var(--rope)} .jg-tg3{fill:var(--e1)}
+.jg-bub{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.55}
+.jg-note{fill:var(--ink);font:700 20px var(--font-body);opacity:.8}
+.jg-pole{stroke:var(--ink);stroke-width:1.6}
+.jg-flag{fill:var(--hot)}
+.jg-dice{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.jg-dot{fill:var(--ink)}
+.jg-string{fill:none;stroke:var(--muted);stroke-width:1}
+.jg-balloon{fill:var(--hot);opacity:.85}
+.jg-clock{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.jg-hand{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.jg-basket{fill:var(--rope-soft);stroke:var(--rope);stroke-width:1.5}
+.jg-card{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.jg-light{fill:var(--ink)}
+.jg-l1{fill:var(--bad)} .jg-l2{fill:var(--rope)} .jg-l3{fill:var(--ok)}
+.jg-wall{stroke:var(--ink);stroke-width:6;stroke-linecap:round;opacity:.7}
+.jg-wall.a{stroke:var(--e3);opacity:1}
+.jg-wall.b{stroke:var(--hot);opacity:1}
+.jg-zone{fill:var(--ink);opacity:.08}
+.jg-line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.4}
+.jg-lane{stroke:var(--rope);stroke-width:2.5;stroke-dasharray:7 4}
+.jg-river{fill:var(--pool)}
+.jg-wave{fill:none;stroke:var(--surface);stroke-width:1.5;opacity:.7}
+.jg-tick{stroke:var(--ink);stroke-width:1.5;opacity:.5}
+.jg-lbl{fill:var(--ink);font:600 12px var(--font-data);letter-spacing:.02em}
+.jg-mk circle{fill:var(--rope)}
+.jg-mk text{fill:var(--rope-ink);font:600 11px var(--font-data);text-anchor:middle;dominant-baseline:central}
+.jg-x{stroke:var(--bad);stroke-width:3;stroke-linecap:round}
+.jg-fg{fill:none;stroke:var(--fig);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.jg-fg.thin{stroke-width:2.2}
+.jg-fgh{fill:var(--fig)}
+.jg-knee{fill:none;stroke:var(--surface);stroke-width:1.5;opacity:.7}
+.jg-sack{fill:var(--rope-soft);stroke:var(--rope);stroke-width:1.5}
+.jg-hop{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;opacity:.9}
+.jg-hopn{fill:var(--muted);font:600 10px var(--font-data)}
+.jg-track{fill:var(--track,#C0573A);opacity:.85}
+.jg-tlane{stroke:var(--surface);stroke-width:1.5;opacity:.8}
+.jg-hurdle{stroke:var(--rope);stroke-width:5;stroke-linecap:round}
+.jg-baton{stroke:var(--e2);stroke-width:4.5;stroke-linecap:round}
+.jg-sand{fill:var(--rope-soft);stroke:var(--rope);stroke-width:1.5}
+.jg-hbar{stroke:var(--rope);stroke-width:3.5}
+.jg-stand{fill:var(--ink)}
+.jg-jav{stroke:var(--e3);stroke-width:3.5;stroke-linecap:round}
+.jg-ladder{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.7}
+.jg-pike{stroke:var(--e1);stroke-width:3.5;stroke-linecap:round}
+.jg-mball{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+
+.jg-baby{fill:var(--rope);stroke:var(--surface);stroke-width:1.5}
+
+/* ===== Aigua per a tothom: paleta turquesa i un color per població ===== */
+:root{
+  --water:#13807F; --water-strong:#0E6463; --water-soft:#D3EEEC; --on-water:#FFFFFF;
+  --p-nad:#C9702A; --p-nad-s:#F8E5D3; --p-inf:#2E8C78; --p-inf-s:#D8EEE8; --p-emb:#A9458F; --p-emb-s:#F3DDEC;
+  --p-est:#4A4F9C; --p-est-s:#E1E2F3; --p-obe:#2272A3; --p-obe-s:#D6E8F3; --p-gg:#8A6A12; --p-gg-s:#F1E7CB;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --water:#5CC6C1; --water-strong:#8EDBD7; --water-soft:#143D3C; --on-water:#05201F;
+    --p-nad:#F0A266; --p-nad-s:#3D2918; --p-inf:#5EC2AA; --p-inf-s:#173C34; --p-emb:#E58CCB; --p-emb-s:#3C1F35;
+    --p-est:#A3A7EC; --p-est-s:#26294B; --p-obe:#5DAAD8; --p-obe-s:#163447; --p-gg:#D9B85A; --p-gg-s:#3A3116;
+  }
+}
+:root[data-theme="dark"]{
+  --water:#5CC6C1; --water-strong:#8EDBD7; --water-soft:#143D3C; --on-water:#05201F;
+  --p-nad:#F0A266; --p-nad-s:#3D2918; --p-inf:#5EC2AA; --p-inf-s:#173C34; --p-emb:#E58CCB; --p-emb-s:#3C1F35;
+  --p-est:#A3A7EC; --p-est-s:#26294B; --p-obe:#5DAAD8; --p-obe-s:#163447; --p-gg:#D9B85A; --p-gg-s:#3A3116;
+}
+.p-nad{--pc:var(--p-nad);--ps:var(--p-nad-s)} .p-inf{--pc:var(--p-inf);--ps:var(--p-inf-s)} .p-emb{--pc:var(--p-emb);--ps:var(--p-emb-s)}
+.p-est{--pc:var(--p-est);--ps:var(--p-est-s)} .p-obe{--pc:var(--p-obe);--ps:var(--p-obe-s)} .p-gg{--pc:var(--p-gg);--ps:var(--p-gg-s)}
+.stg.nad,.stg.inf,.stg.emb,.stg.est,.stg.obe,.stg.gg{--c:var(--pc);--c-soft:var(--ps)}
+.stg.nad{--pc:var(--p-nad);--ps:var(--p-nad-s)} .stg.inf{--pc:var(--p-inf);--ps:var(--p-inf-s)} .stg.emb{--pc:var(--p-emb);--ps:var(--p-emb-s)}
+.stg.est{--pc:var(--p-est);--ps:var(--p-est-s)} .stg.obe{--pc:var(--p-obe);--ps:var(--p-obe-s)} .stg.gg{--pc:var(--p-gg);--ps:var(--p-gg-s)}
+
+.menu-btn{display:none;flex:none;width:40px;height:40px;border:0;background:none;color:var(--ink);border-radius:10px;cursor:pointer;padding:8px}
+.menu-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:999px){.menu-btn{display:inline-grid;place-items:center}}
+.side a.side-mod{font-family:var(--font-data);font-weight:600;font-size:.9rem;letter-spacing:.03em;color:var(--muted);border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;padding-bottom:10px}
+.side a.side-mod:hover{color:var(--water)}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:1px}
+.hero-fig{margin:0;min-width:0}
+.hero-fig svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
+
+/* Fitxes de població */
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+@media (max-width:900px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ptiles{grid-template-columns:minmax(0,1fr)}}
+.ptile{display:grid;gap:4px;align-content:start;padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--pc);color:var(--ink);text-decoration:none}
+.alt .ptile{background:var(--bg)}
+.ptile:hover{box-shadow:var(--shadow);border-color:var(--pc)}
+.ptile b{font-family:var(--font-display);font-size:1.25rem}
+.ptile span{font-size:.92rem;color:var(--muted)}
+.ptile .ptop{font-family:var(--font-data);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--pc)}
+.ptile .pfoot{font-family:var(--font-data);font-weight:600;font-size:.88rem;color:var(--ink);margin-top:4px}
+.pbadge{display:inline-block;font-family:var(--font-data);font-weight:600;font-size:.9rem;padding:2px 10px;border-radius:999px;background:var(--ps);color:var(--ink);border-left:4px solid var(--pc);white-space:nowrap}
+.cmpp{min-width:900px}
+.cmpp td{font-size:.92rem;min-width:130px}
+.cmpp thead th a{text-decoration:none}
+
+/* Beneficis */
+.ben3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:960px){.ben3{grid-template-columns:minmax(0,1fr)}}
+.benc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 22px;display:grid;gap:10px;align-content:start}
+.benn{width:34px;height:34px;border-radius:50%;background:var(--water);color:var(--on-water);display:grid;place-items:center;font-family:var(--font-data);font-weight:600;font-size:1.1rem}
+.benc h3{font-size:1.25rem}
+.benr{font-size:.95rem;border-top:1px dashed var(--line);padding-top:10px}
+.chain{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.chain li{font-size:.95rem;background:var(--water-soft);border-radius:8px;padding:6px 10px}
+.chain span{color:var(--water);font-weight:700}
+.tcols{display:grid;gap:8px}
+.tcols>div{border-radius:10px;padding:10px 12px;display:grid;gap:2px;font-size:.93rem}
+.tcols b{font-family:var(--font-display)}
+.tcold{background:var(--cold-soft);border-left:4px solid var(--cold)}
+.thot{background:var(--hot-soft);border-left:4px solid var(--hot)}
+.ttrack.t2{background:var(--surface-2)}
+.ttrack.t2::after{left:var(--m28,22%)}
+.tbar2{position:absolute;top:4px;bottom:4px;border-radius:7px;background:var(--pc)}
+.tbar2.soft{opacity:.45;background:repeating-linear-gradient(90deg,var(--pc) 0 8px,transparent 8px 12px)}
+.taxis.t2 span{transform:translateX(-50%)}
+
+/* Material */
+.mat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:960px){.mat3{grid-template-columns:minmax(0,1fr)}}
+.matc{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;display:grid;gap:10px;align-content:start}
+.matc h3{font-size:1.2rem}
+.matc .chips li em{font-style:normal;font-family:var(--font-data);font-weight:600;font-size:.78rem;color:var(--water);margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.supv{margin-top:22px}
+.supv-why{margin-top:10px;font-family:var(--font-display);font-size:1.1rem}
+
+/* Disseny */
+.checkgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.checkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.checkgrid{grid-template-columns:minmax(0,1fr)}}
+.checkgrid li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.checkgrid b{font-family:var(--font-display)}
+.checkgrid span{font-size:.92rem;color:var(--muted)}
+.sbar{display:flex;gap:4px;margin:6px 0 4px;border-radius:12px;overflow:hidden}
+.sbar>div{flex:var(--w) 1 0;min-width:0;padding:10px 12px;display:grid;gap:2px;color:var(--ink)}
+.sbar b{font-family:var(--font-display);font-size:.95rem;line-height:1.2}
+.sbar span{font-family:var(--font-data);font-weight:600;font-size:.85rem}
+.sb1{background:var(--cold-soft)} .sb2{background:var(--water-soft)} .sb3{background:var(--ok-soft)} .sb4{background:var(--hot-soft)}
+@media (max-width:640px){.sbar{flex-direction:column}.sbar>div{flex:none}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media (max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:760px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.mini{margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:3px;font-size:.95rem}
+.block p+p{margin-top:.6em}
+.evc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--water);border-radius:var(--radius);padding:14px 16px;display:grid;gap:4px}
+.alt .evc{background:var(--bg)}
+.evc b{font-family:var(--font-display);font-size:1.08rem}
+.evc span{font-size:.95rem;color:var(--muted)}
+.stypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.stypes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.stypes{grid-template-columns:minmax(0,1fr)}}
+.stype{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;gap:4px;padding-bottom:14px}
+.stype-fig svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.stype b{font-family:var(--font-display);font-size:1.08rem;padding:8px 14px 0}
+.stype span{font-size:.92rem;color:var(--muted);padding:0 14px}
+
+/* Poblacions */
+.pop .sec-head h2{display:flex;align-items:center;gap:12px}
+.pop .sec-head h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none}
+#nadons{--pc:var(--p-nad)} #infants{--pc:var(--p-inf)} #embarassades{--pc:var(--p-emb)} #estres{--pc:var(--p-est)} #obesitat{--pc:var(--p-obe)} #gent-gran{--pc:var(--p-gg)}
+.pop .subtab[aria-selected="true"]{border-bottom-color:var(--pc)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.facts>div{border-top:3px solid var(--pc,var(--water));padding-top:8px;display:grid;gap:2px}
+.facts b{font-family:var(--font-data);font-weight:600;font-size:1.6rem;line-height:1.1;color:var(--ink)}
+.facts span{font-size:.88rem;color:var(--muted)}
+.ph3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.ph3,.ph5{grid-template-columns:1fr}}
+.ten{margin:0;padding-left:1.6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;font-size:.97rem}
+@media (max-width:700px){.ten{grid-template-columns:minmax(0,1fr)}}
+.ten li::marker{font-family:var(--font-data);font-weight:600;color:var(--pc,var(--water))}
+.evo{min-width:820px}
+.evo td{font-size:.92rem}
+.warnb{background:var(--bad-soft);border-radius:var(--radius);padding:16px 18px}
+.warnb h4{color:var(--ink)}
+.extnote{background:var(--rope-soft);border-left:4px solid var(--rope);border-radius:10px;padding:12px 16px;margin:-6px 0 20px;font-size:.96rem;max-width:80ch}
+.alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.alist{grid-template-columns:minmax(0,1fr)}}
+.alist a{display:grid;gap:2px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none}
+.alist a:hover{border-color:var(--pc)}
+.alist b{font-family:var(--font-display)}
+.alist span{font-size:.88rem;color:var(--muted)}
+.refs.nob{list-style:none;padding-left:0}
+
+/* Planificador */
+.pl-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pl-b{appearance:none;border:1.5px solid var(--line);border-left:6px solid var(--pc);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:9px 14px;border-radius:12px;cursor:pointer}
+.pl-b:hover{border-color:var(--pc)}
+.pl-b[aria-pressed="true"]{background:var(--ps);border-color:var(--pc)}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.plan-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.plan-head h3{font-size:clamp(1.5rem,3vw,2rem)}
+.plan-head h3 small{font-family:var(--font-data);font-weight:600;font-size:1rem;color:var(--muted);margin-left:6px}
+.plan-acts{display:flex;gap:8px;flex-wrap:wrap}
+.plan-part{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.plan-part h4{font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.plan-part h4 small{font-family:var(--font-data);font-weight:600;color:var(--muted)}
+.pnum{width:26px;height:26px;border-radius:50%;background:var(--water);color:var(--on-water);display:grid;place-items:center;font-family:var(--font-data);font-size:.95rem;flex:none}
+.plan-part>p{margin:4px 0 10px;font-size:.95rem}
+.plan-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan-list li{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+@media (max-width:640px){.plan-list li{grid-template-columns:minmax(0,1fr) auto}.pl-fig{grid-column:1/-1}}
+.pl-fig svg{display:block;width:100%;height:auto;border-radius:8px}
+.pl-txt{display:grid;gap:4px;font-size:.93rem}
+.pl-txt b{font-family:var(--font-display);font-size:1.05rem}
+.pl-meta{color:var(--muted);font-size:.86rem}
+.pl-ctl{display:flex;flex-direction:column;gap:6px}
+.ibtn2{appearance:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:1rem}
+.ibtn2:hover{border-color:var(--water)}
+.pl-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:.92rem;color:var(--muted)}
+.pl-add select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;max-width:100%}
+.plan .callout{margin-top:22px}
+
+@media print{
+  body.printing-plan .top,body.printing-plan .side,body.printing-plan .tabbar,body.printing-plan footer,body.printing-plan .scrim,body.printing-plan .sov{display:none!important}
+  body.printing-plan main > section:not(#dissenya){display:none!important}
+  body.printing-plan #dissenya .sec-head,body.printing-plan .pl-pick,body.printing-plan .plan-acts,body.printing-plan .pl-ctl,body.printing-plan .pl-add{display:none!important}
+  body.printing-plan .shell{display:block}
+  body.printing-plan{padding:0!important;background:#fff}
+  body.printing-plan .plan{border:0;padding:0}
+  body.printing-plan .plan-list li{break-inside:avoid}
+}
+
+</style>
+<script>
+(function(){ try { var t = localStorage.getItem("aigua-tema"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Obre el menú" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#inici">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="var(--water)"/><path d="M4 13q2.3-2.2 4.6 0t4.6 0t4.6 0" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="7.2" r="1.8" fill="var(--surface)"/></svg>
+      Aigua per a tothom
+    </a>
+    <button type="button" class="q-trigger" id="q-trigger" aria-label="Cerca a la web">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <span>Cerca poblacions, activitats, termes…</span><kbd>/</kbd>
+    </button>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="Canvia al tema fosc" title="Canvia al tema fosc">
+      <span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg></span>
+      <span class="i-sun" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="side" id="side" aria-label="Seccions">
+  <a class="side-mod" href="../index.html">← Esports Individuals</a>
+  <a class="side-home" href="#inici">Inici</a>
+  <div class="side-g">
+    <div class="side-h">Fonaments</div>
+    <a href="#beneficis">Beneficis de l’aigua</a>
+    <a href="#material">Material i supervisió</a>
+    <a href="#disseny">Disseny i avaluació de sessions</a>
+  </div>
+  <div class="side-g">
+    <div class="side-h">Poblacions</div>
+    <a href="#poblacions">Visió general i comparativa</a>
+    <a href="#nadons" class="side-sub"><i class="pdot p-nad"></i>Nadons</a>
+    <a href="#infants" class="side-sub"><i class="pdot p-inf"></i>Infants i joves</a>
+    <a href="#embarassades" class="side-sub"><i class="pdot p-emb"></i>Embarassades</a>
+    <a href="#estres" class="side-sub"><i class="pdot p-est"></i>Persones estressades</a>
+    <a href="#obesitat" class="side-sub"><i class="pdot p-obe"></i>Persones amb obesitat</a>
+    <a href="#gent-gran" class="side-sub"><i class="pdot p-gg"></i>Gent gran</a>
+  </div>
+  <div class="side-g">
+    <div class="side-h">A la piscina</div>
+    <a href="#activitats">Banc d’activitats</a>
+    <a href="#dissenya">Dissenya una sessió</a>
+  </div>
+  <div class="side-g">
+    <div class="side-h">Consulta</div>
+    <a href="#vocabulari">Vocabulari</a>
+    <a href="#fonts">Fonts</a>
+  </div>
+</aside>
+
+<main id="main">
+
+<!-- ===================== INICI ===================== -->
+<section id="inici" class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label">Medi aquàtic · Esports Individuals · CFGS EAS</div>
+      <h1>Aigua per a tothom</h1>
+      <p class="lede">Sessions lúdiques i recreatives al medi aquàtic per a nadons, infants, embarassades, persones estressades, persones amb obesitat i gent gran.</p>
+      <p class="meta">Basat en els apunts del mòdul (UF1, Metodologia de les activitats físiques individuals) i ampliat amb guies i estudis sobre l’exercici aquàtic durant l’embaràs.</p>
+      <div class="btns">
+        <a class="btn primary" href="#poblacions">Veure les poblacions</a>
+        <a class="btn" href="#dissenya">Dissenya una sessió</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <div id="hero-pool"></div>
+      <figcaption class="pool-cap">Una mateixa piscina, sis poblacions amb necessitats diferents: temperatura, durada, intensitat i objectius canvien per a cadascuna.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap tiles-wrap">
+    <h2 class="tiles-h">Les poblacions</h2>
+    <div class="ptiles" id="ptiles"></div>
+    <h2 class="tiles-h">Què vols fer?</h2>
+    <div class="tiles">
+      <a class="tile" href="#beneficis"><span class="label">Fonaments</span><b>Beneficis de l’aigua</b><span>Hipogravitació, pressió hidrostàtica i temperatura.</span></a>
+      <a class="tile" href="#material"><span class="label">Fonaments</span><b>Material i supervisió</b><span>Material personal, individual i col·lectiu, i com revisar-lo.</span></a>
+      <a class="tile" href="#disseny"><span class="label">Fonaments</span><b>Disseny de sessions</b><span>Parts, tipus de sessió i avaluació.</span></a>
+      <a class="tile" href="#activitats"><span class="label">A la piscina</span><b>Banc d’activitats</b><span id="tile-act">Activitats amb esquema, filtrables per població i objectiu.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BENEFICIS ===================== -->
+<section id="beneficis" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Fonaments · Tema 1</div>
+      <h2>Beneficis de l’aigua</h2>
+      <p>Tres propietats de l’aigua expliquen per què és un medi tan adequat per a poblacions tan diferents. Les propietats físiques (densitat, flotació, resistència) s’expliquen a fons a <a href="../ensenyar-a-nedar/index.html#aigua">Ensenyar a nedar</a>.</p>
+    </div>
+    <div class="ben3">
+      <article class="benc">
+        <div class="benn">1</div>
+        <h3>La hipogravitació</h3>
+        <p>Dins l’aigua el cos pesa molt menys.</p>
+        <ul class="aq-list pro">
+          <li>Reducció del pes corporal.</li>
+          <li>Menys pressió intervertebral.</li>
+          <li>Menys estrès articular.</li>
+          <li>Menys sobrecàrrega en músculs i lligaments.</li>
+        </ul>
+        <p class="benr"><b>Resultat:</b> més mobilitat articular, més llibertat de moviment i menys dolor a la zona lesionada durant l’exercici.</p>
+      </article>
+      <article class="benc">
+        <div class="benn">2</div>
+        <h3>La pressió hidrostàtica</h3>
+        <p>L’aigua pressiona la pell, els òrgans i l’aparell locomotor.</p>
+        <ol class="chain">
+          <li>Més pressió <span>→</span> més subjecció articular i muscular.</li>
+          <li>Més subjecció <span>→</span> més percepció sensorial i kinestèsica.</li>
+          <li>Més percepció <span>→</span> moviments més eficaços.</li>
+        </ol>
+        <p class="benr">També <b>facilita el retorn venós</b> i permet estirar i enfortir músculs, fins i tot en posicions impossibles fora de l’aigua. L’aigua del mar, més densa, pressiona més.</p>
+      </article>
+      <article class="benc">
+        <div class="benn">3</div>
+        <h3>La temperatura de l’aigua</h3>
+        <div class="tcols">
+          <div class="tcold"><b>Freda o gelada</b><span>Vasoconstricció i efecte antiinflamatori. Els banys d’aigua gelada són el millor antiinflamatori en fases agudes.</span></div>
+          <div class="thot"><b>Calenta (més de 28 °C)</b><span>Vasodilatació, relaxació muscular i efecte analgèsic. Ideal per recuperar lesions cròniques.</span></div>
+        </div>
+        <p class="benr">La <b>combinació</b> de totes dues és ideal per a la rehabilitació, la recuperació entre entrenaments i per combatre l’estrès.</p>
+      </article>
+    </div>
+
+    <h3 class="aq-h3">Quina temperatura per a cada població?</h3>
+    <p class="prose muted">La temperatura de l’aigua és la primera variable que cal adaptar. Les franges surten dels apunts, excepte la de les embarassades, que surt dels estudis citats a <a href="#fonts">Fonts</a>.</p>
+    <div class="tscale" id="tscale"></div>
+    <p class="aq-note">La línia de punts marca els 28 °C: per sobre, l’aigua ja té efecte relaxant i analgèsic. Les persones amb obesitat toleren malament l’aigua massa calenta i les persones amb artrosi avançada necessiten aigua per sobre dels 28 °C.</p>
+  </div>
+</section>
+
+<!-- ===================== MATERIAL ===================== -->
+<section id="material" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Fonaments · Tema 2</div>
+      <h2>Material i supervisió</h2>
+      <p>El material pot ser personal, individual de treball o col·lectiu. El material de treball es classifica segons la seva funció: de flotació, d’immersió, de llast o de resistència.</p>
+    </div>
+    <div class="mat3">
+      <article class="matc">
+        <div class="label">2.1 · Material personal</div>
+        <h3>El porta cada usuari</h3>
+        <ul class="chips"><li>Casquet de silicona o de tela</li><li>Banyador d’una o dues peces</li><li>Banyador llarg o curt</li><li>Xancletes</li><li>Ulleres</li><li>Pinces de nas</li><li>Aletes llargues o curtes</li></ul>
+      </article>
+      <article class="matc">
+        <div class="label">2.2 · Material individual de treball</div>
+        <h3>Un per persona</h3>
+        <ul class="chips"><li>Fustes o planxes <em>flotació</em></li><li>Pullboy <em>flotació</em></li><li>Manguitos <em>flotació</em></li><li>Cinturons <em>flotació</em></li><li>Manovelles <em>resistència</em></li><li>Xurros <em>flotació</em></li></ul>
+      </article>
+      <article class="matc">
+        <div class="label">2.3 · Material col·lectiu de treball</div>
+        <h3>Per a tot el grup</h3>
+        <ul class="chips"><li>Pilotes de colors <em>flotació</em></li><li>Dau inflable</li><li>Tobogan</li><li>Porteria i cistella flotants</li><li>Anelles i aros <em>immersió</em></li><li>Catifes i matalassos <em>flotació</em></li><li>Joguines sensorials</li></ul>
+      </article>
+    </div>
+    <div class="callout supv">
+      <h3>2.4 · La supervisió del material</h3>
+      <ul class="aq-list">
+        <li>El <b>material personal</b> és responsabilitat de cada usuari.</li>
+        <li>El material d’<b>ús individual i col·lectiu</b> és feina del monitor.</li>
+        <li>Les <b>inspeccions</b> han de ser freqüents i periòdiques: cada instal·lació té el seu protocol i el monitor l’ha de conèixer i complir.</li>
+        <li>El material <b>defectuós</b> es retira de circulació i es comunica al coordinador.</li>
+      </ul>
+      <p class="supv-why">Per què? Sempre per <b>seguretat</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISSENY ===================== -->
+<section id="disseny" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Fonaments · Tema 3</div>
+      <h2>Disseny i avaluació de les sessions</h2>
+      <p>Una sessió a l’aigua dura entre 30 i 60 minuts. Abans de dissenyar-la cal tenir clars els objectius, el grup i els recursos.</p>
+    </div>
+    <h3 class="aq-h3 aq-first">3.1 · Què cal decidir abans</h3>
+    <ul class="checkgrid">
+      <li><b>Objectius</b><span>Familiarització, aprenentatge, recreació, manteniment, relaxació…</span></li>
+      <li><b>Activitats i progressió</b><span>De fàcil a difícil i de simple a complex.</span></li>
+      <li><b>Presentació</b><span>Explicacions, demostracions, vídeos…</span></li>
+      <li><b>Estil d’ensenyament</b><span>Comandament directe, assignació de tasques, descobriment guiat, resolució de problemes…</span></li>
+      <li><b>Durada</b><span>Temps total i temps de cada part.</span></li>
+      <li><b>Nombre d’alumnes</b><span>Condiciona l’organització i la seguretat.</span></li>
+      <li><b>Espais i materials</b><span>Profunditat, carrers disponibles, material.</span></li>
+      <li><b>Variacions</b><span>Per adaptar cada activitat al grup.</span></li>
+      <li><b>Avaluació</b><span>Com sabrem si hem assolit els objectius.</span></li>
+    </ul>
+
+    <h3 class="aq-h3">3.2 · Parts de la sessió</h3>
+    <div class="sbar" aria-label="Parts d’una sessió de 60 minuts">
+      <div style="--w:10" class="sb1"><b>Part preparatòria</b><span>± 10 min</span></div>
+      <div style="--w:40" class="sb2"><b>Part principal</b><span>± 40 min</span></div>
+      <div style="--w:10" class="sb3"><b>Tornada a la calma</b><span>± 10 min</span></div>
+    </div>
+    <div class="cols3">
+      <div class="block">
+        <h4>a) Part preparatòria</h4>
+        <p>És més que un escalfament: canvia el medi i la roba, és una acció física i psicològica.</p>
+        <ol class="mini">
+          <li>Desplaçament al vestidor i canvi de roba.</li>
+          <li>Desplaçament al lloc de la sessió.</li>
+          <li>Exposició dels objectius.</li>
+          <li>Explicació del contingut.</li>
+          <li>Indicació de l’organització.</li>
+          <li>Escalfament.</li>
+        </ol>
+      </div>
+      <div class="block">
+        <h4>b) Part principal</h4>
+        <p>Coneixements teòrics i pràctics, correccions… S’hi fan els exercicis, activitats, jocs i explicacions pensats per treballar els continguts del dia i assolir els objectius.</p>
+      </div>
+      <div class="block">
+        <h4>c) Tornada a la calma</h4>
+        <p><b>Tornada a la calma:</b> relaxació i estiraments per recuperar l’estat inicial, físic i psíquic.</p>
+        <p><b>Balanç:</b> breu avaluació (què ha anat bé i què no), preguntar què han observat i après, i presentar la propera sessió.</p>
+      </div>
+    </div>
+
+    <h3 class="aq-h3">3.3 · Tipus de sessions</h3>
+    <div class="stypes" id="stypes"></div>
+
+    <h3 class="aq-h3">3.4 · Avaluació de la sessió</h3>
+    <div class="cols3">
+      <div class="evc"><b>Autoavaluació</b><span>Un mateix s’avalua: observacions, sensacions, percepcions, comentaris…</span></div>
+      <div class="evc"><b>Coavaluació</b><span>Entre iguals, alumne amb alumne, seguint les pautes del professor.</span></div>
+      <div class="evc"><b>Avaluació del professor</b><span>La fa la persona que ha ensenyat.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POBLACIONS ===================== -->
+<section id="poblacions" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Tema 4 · Poblacions diana</div>
+      <h2>Diferents poblacions, diferents sessions</h2>
+      <p>Cada població té unes característiques, uns beneficis i unes precaucions pròpies. Tria’n una per veure-la a fons o compara-les a la taula.</p>
+    </div>
+    <div class="ptiles" id="ptiles2"></div>
+    <h3 class="aq-h3">Comparativa ràpida</h3>
+    <div class="tbl-wrap"><table class="cmpp" id="cmpp"></table></div>
+    <p class="src">Dades dels apunts del mòdul. Les de les embarassades provenen de la bibliografia indicada a <a href="#fonts">Fonts</a>. Un guió indica que els apunts no donen la dada.</p>
+  </div>
+</section>
+
+<!-- ===================== NADONS ===================== -->
+<section id="nadons" class="sec pop" data-pop="nad">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.1</div>
+      <h2>Nadons</h2>
+      <p>De 4 a 36 mesos, sempre acompanyats d’un adult de referència. La seguretat afectiva és la base de tot.</p>
+    </div>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <div class="facts">
+        <div><b>32,5–34 °C</b><span>Temperatura de l’aigua</span></div>
+        <div><b>30–40 min</b><span>Durada de la sessió</span></div>
+        <div><b>3 grups</b><span>4–12 · 12–24 · 24–36 mesos</span></div>
+      </div>
+      <h4 class="aq-h4">L’entorn</h4>
+      <ul class="aq-list">
+        <li>Temperatura ambient adequada i sense corrents d’aire.</li>
+        <li>Recomanable tenir els canviadors dins de la piscina.</li>
+        <li>Classes en horaris de poca afluència.</li>
+        <li>Material: xurros, matalassos, flotadors de tot tipus, joguines sensorials i, sobretot, el «material de flotació humà»: l’acompanyant.</li>
+      </ul>
+      <h4 class="aq-h4 aq-mt">Beneficis de les classes</h4>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Fisiològics</th><th>Motors</th><th>Psicològics i afectius</th></tr></thead>
+        <tbody><tr>
+          <td>Sistema esquelètic i articular, per la falta de gravetat.<br>Sistema cardiorespiratori, pels intercanvis de gasos.<br>Múscul cardíac, per l’esforç que ha de fer.</td>
+          <td>Aprenentatge de moviments nous.<br>Afinació dels moviments apresos.<br>Consciència corporal.<br>Creixement harmònic.<br>Coordinació fora de l’aigua.</td>
+          <td>Superar dificultats (possibles pors).<br>Atenció.<br>Millor relaxació.<br>Socialització.<br>Desenvolupament de la personalitat.</td>
+        </tr></tbody>
+      </table></div>
+      <h4 class="aq-h4 aq-mt">Evolució per edats</h4>
+      <div class="tbl-wrap"><table class="evo">
+        <thead><tr><th>2 setmanes – 4 mesos</th><th>4–6 mesos</th><th>6–12 mesos</th><th>12–24 mesos</th><th>24–36 mesos</th></tr></thead>
+        <tbody><tr>
+          <td>Preparació a casa: interacció i familiarització amb el medi; estimulació dels reflexos natatori i amniòtic.</td>
+          <td>Primeres experiències de matronatació; inici de flotació amb ajuda, propulsions i respiració amb immersions assistides.</td>
+          <td>Posicions de supinació i pronació amb tècniques d’agafada; material (joguines sensorials, flotadors, matalassos); salts i immersions més avançades.</td>
+          <td>Ús autònom del material; petits recorreguts en ventral i dorsal; les immersions comencen a ser voluntàries.</td>
+          <td>Autonomia completa; jocs i exercicis en grup; immersions voluntàries i recollida de material del fons.</td>
+        </tr></tbody>
+      </table></div>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <div class="cols2">
+        <div class="block"><h4>El rol de l’acompanyant</h4>
+          <ul class="aq-list"><li>Millor si hi són els dos progenitors o una figura de referència afectiva.</li><li>Informació prèvia: objectius del curs, normes d’higiene, puntualitat…</li><li>És essencial per donar al nadó la <b>sensació de seguretat</b> que necessita.</li></ul></div>
+        <div class="block"><h4>El rol del monitor</h4>
+          <ul class="aq-list"><li>Dins l’aigua, a la mateixa alçada i en contacte visual amb el nadó i l’acompanyant.</li><li>Agent motivador, qui dirigeix i qui dona solucions i maneres diferents de fer les activitats.</li><li>Sobretot, qui escolta i atén els dubtes.</li></ul></div>
+      </div>
+      <h4 class="aq-h4 aq-mt">Consells per tenir èxit</h4>
+      <ul class="aq-list pro">
+        <li>Transmetre dolçor, alegria, calma, tranquil·litat i molta seguretat.</li>
+        <li>Progressions molt lentes.</li>
+        <li>Fer entendre a les famílies la importància de repetir els exercicis.</li>
+        <li>Donar seguretat a les famílies: també estan aprenent i necessiten eines per actuar.</li>
+        <li>Una classe amb molts exercicis i molt material diferent <b>no</b> vol dir una classe millor ni un aprenentatge millor.</li>
+      </ul>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== INFANTS ===================== -->
+<section id="infants" class="sec pop" data-pop="inf">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.2</div>
+      <h2>Infants i joves en edat escolar</h2>
+      <p>Dels 3 als 16 anys. La natació no és només condició física i diversió: pot ser una assegurança de vida, perquè pot evitar un ofegament. La por a l’aigua sol augmentar amb l’edat, per això com més aviat s’aprèn, més fàcil resulta.</p>
+    </div>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <h4 class="aq-h4">Les tres fases de l’aprenentatge</h4>
+      <ol class="phases ph3">
+        <li><b>Supervivència</b>Familiaritzar-se amb l’aigua, respirar i flotar. Amb la confiança consolidada, la propulsió.</li>
+        <li><b>Autonomia</b>Desplaçaments, salts i jocs dins l’aigua.</li>
+        <li><b>Tècnica</b>La natació com a disciplina esportiva: els quatre estils i les modalitats de competició.</li>
+      </ol>
+      <p class="phase-note">La tècnica de crol, esquena, braça i papallona, les progressions i un banc de jocs per a 3–12 anys són a <a href="../ensenyar-a-nedar/index.html">Ensenyar a nedar</a>.</p>
+      <h4 class="aq-h4 aq-mt">Beneficis en edat escolar</h4>
+      <div class="cols3">
+        <div class="block"><h4>Desenvolupament motor</h4><ul class="aq-list"><li>Capacitats cardiopulmonars.</li><li>Alliberar energia i estrès sense impacte negatiu.</li><li>Evolució correcta de les capacitats físiques bàsiques.</li><li>Coordinació i equilibri.</li><li>Creixement d’ossos i musculatura.</li><li>Esquema postural i alineació de la columna.</li><li>Prevenció de l’obesitat i reducció dels símptomes d’asma.</li></ul></div>
+        <div class="block"><h4>Desenvolupament psíquic</h4><ul class="aq-list"><li>El joc i la diversió ajuden a ser constants i a no abandonar.</li><li>Millor rendiment acadèmic i planificació del temps.</li><li>Oci saludable amb els amics.</li><li>Confiança, seguretat i independència.</li><li>Conèixer els propis límits i esforçar-se.</li><li>Orientació espaciotemporal.</li></ul></div>
+        <div class="block"><h4>Desenvolupament social</h4><ul class="aq-list"><li>Vincle amb el monitor.</li><li>Socialització i convivència amb el grup.</li><li>Respecte i igualtat.</li><li>Esport molt inclusiu: tothom el pot practicar.</li></ul></div>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <h4 class="aq-h4">Precaucions del monitor</h4>
+      <ol class="aq-list">
+        <li>La intensitat de les sessions augmenta progressivament.</li>
+        <li>L’entrenament s’adapta a la maduresa física i psicològica de l’alumne.</li>
+        <li>L’ideal és arribar poc a poc a tres sessions setmanals de 45 minuts a 1 hora.</li>
+        <li>Cal dutxar-se abans i després de la sessió.</li>
+        <li>Calçat adequat per evitar fongs a la piscina i a les dutxes.</li>
+        <li>Casquet i ulleres són imprescindibles.</li>
+        <li>Crema solar si la pràctica és a l’aire lliure.</li>
+      </ol>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== EMBARASSADES ===================== -->
+<section id="embarassades" class="sec pop" data-pop="emb">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.3 Adults</div>
+      <h2>Embarassades</h2>
+      <p>L’exercici aquàtic moderat és segur i recomanable en un embaràs sense complicacions: l’aigua alleuja el pes, redueix l’impacte i ajuda a regular la temperatura.</p>
+    </div>
+    <p class="extnote"><b>Contingut ampliat.</b> Els apunts només inclouen el títol d’aquesta població. Aquest apartat s’ha elaborat a partir de les guies i els estudis numerats entre claudàtors, que trobaràs a <a href="#fonts">Fonts</a>.</p>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <div class="facts">
+        <div><b>28–30 °C</b><span>Temperatura de l’aigua habitual als programes estudiats [4, 6]</span></div>
+        <div><b>45 min</b><span>Sessió tipus, 3 dies per setmana [4, 5]</span></div>
+        <div><b>150 min</b><span>D’activitat moderada a la setmana [1, 2]</span></div>
+      </div>
+      <h4 class="aq-h4">Per què a l’aigua?</h4>
+      <ul class="aq-list pro">
+        <li>La flotació descarrega les articulacions i l’esquena, que suporten més pes durant l’embaràs.</li>
+        <li>La pressió hidrostàtica afavoreix el retorn venós i ajuda a reduir els edemes de les cames.</li>
+        <li>L’aigua dissipa la calor: en classes moderades d’aquagym, la temperatura corporal es manté dins de límits segurs [7].</li>
+        <li>Els programes d’exercici aquàtic moderat s’han associat a menys guany de pes excessiu [5], a més parts espontanis [3] i a menys símptomes d’ansietat i depressió postpart [4].</li>
+      </ul>
+      <p class="src">L’exercici durant l’embaràs és segur i desitjable si no hi ha complicacions; les dones sedentàries han de progressar de manera més gradual [1, 2].</p>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <div class="cols2">
+        <div class="block warnb"><h4>Contraindicacions: no fer exercici</h4>
+          <p class="muted">Cal l’aprovació prèvia del personal sanitari. Exemples de contraindicacions absolutes [2]:</p>
+          <ul class="aq-list con"><li>Ruptura de membranes o part prematur.</li><li>Sagnat vaginal persistent sense explicació.</li><li>Placenta prèvia a partir de les 28 setmanes.</li><li>Preeclàmpsia.</li><li>Incompetència cervical.</li><li>Restricció del creixement fetal.</li><li>Malalties cardiovasculars, respiratòries o sistèmiques greus no controlades.</li></ul></div>
+        <div class="block warnb"><h4>Senyals d’alerta: aturar l’exercici</h4>
+          <p class="muted">Si apareixen, s’atura la sessió i es consulta el personal sanitari [1, 2]:</p>
+          <ul class="aq-list con"><li>Falta d’aire excessiva que no millora en repòs.</li><li>Dolor fort al pit.</li><li>Contraccions regulars i doloroses.</li><li>Sagnat vaginal.</li><li>Pèrdua persistent de líquid.</li><li>Mareig o sensació de desmai que no passa en repòs.</li></ul></div>
+      </div>
+      <h4 class="aq-h4 aq-mt">Pautes per al monitor</h4>
+      <ul class="aq-list">
+        <li><b>Intensitat moderada:</b> el «test de la parla»: ha de poder parlar mentre fa l’exercici [2].</li>
+        <li><b>Sense busseig ni apnees llargues:</b> el busseig amb ampolla està desaconsellat durant l’embaràs [1]; a la classe, immersions breus o cap a fora.</li>
+        <li><b>Sense salts ni contacte:</b> evitar els jocs amb risc de cops a la panxa o de caigudes a la vora.</li>
+        <li><b>Aigua no massa calenta:</b> evitar jacuzzis i aigües molt calentes; els programes estudiats fan servir 28–30 °C [4, 6].</li>
+        <li><b>Entrades i sortides per l’escala</b>, a poc a poc, i terra antilliscant a la vora.</li>
+        <li><b>Hidratació</b> abans, durant i després, encara que a l’aigua no es noti la set.</li>
+        <li><b>Sòl pèlvic:</b> incloure’n exercicis diàriament és recomanable [2].</li>
+        <li>Si estirada panxa amunt nota mareig o malestar, canviar de posició [2].</li>
+      </ul>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== ESTRES ===================== -->
+<section id="estres" class="sec pop" data-pop="est">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.3 Adults</div>
+      <h2>Persones estressades</h2>
+      <p>L’estrès és una tensió física o emocional davant d’una situació o un pensament que genera frustració, fúria o nerviosisme. És una reacció natural davant d’un repte, però si s’allarga en el temps pot ser molt perjudicial per a la salut.</p>
+    </div>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <div class="cols2">
+        <div class="block"><h4>Què estressa?</h4><p>Els estudis, la feina, la vida personal, el desordre, les malalties… Moltes vegades no és fàcil eliminar l’estrès.</p>
+          <h4 class="aq-mt">Símptomes</h4>
+          <ul class="chips"><li>Cansament</li><li>Dolors i contractures a l’esquena i les espatlles</li><li>Restrenyiment o diarrees</li><li>Pujades o baixades de pes</li><li>Hipertensió</li><li>Insomni</li><li>Caiguda de cabell</li><li>Falta d’energia o de concentració</li><li>Poca paciència</li><li>Canvis d’humor</li><li>Pèrdua de la libido</li></ul></div>
+        <div class="block"><h4>Beneficis de l’aigua</h4>
+          <p>L’activitat física genera neurotransmissors com la <b>serotonina</b>, la <b>dopamina</b> i les <b>betaendorfines</b>: redueix l’ansietat, millora l’estat d’ànim i el descans. I a més, l’aigua és:</p>
+          <ul class="aq-list pro"><li>Un excel·lent reductor de l’estrès i el nerviosisme.</li><li>Un excel·lent descontracturant.</li><li>Un excel·lent relaxant.</li></ul></div>
+      </div>
+      <h4 class="aq-h4 aq-mt">Tres activitats de referència</h4>
+      <div class="cols3">
+        <div class="evc"><b>Aquayoga</b><span>Centrar-se en la respiració i en les sensacions mentre es mantenen postures de ioga a l’aigua. Molt bo per a l’equilibri i la flexibilitat.</span></div>
+        <div class="evc"><b>Aquadance</b><span>Ball a l’aigua: relaxació, resistència, equilibri i, sobretot, diversió i oblit de les obligacions diàries.</span></div>
+        <div class="evc"><b>Watsu</b><span>Barreja estiraments del shiatsu, girs i rotacions i pressions en punts concrets (drenatge limfàtic i circulació). Els clients descriuen un estat de somni, «com si volessin».</span></div>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <h4 class="aq-h4">Continguts de les sessions</h4>
+      <ol class="phases ph5">
+        <li><b>Relaxació</b>Flotacions, música suau, deixar-se portar.</li>
+        <li><b>Descontracturants</b>Mobilitat d’espatlles, coll i esquena.</li>
+        <li><b>Respiració</b>Treballar-la i aprendre a controlar-la.</li>
+        <li><b>Alliberar adrenalina</b>Moments intensos i actius.</li>
+        <li><b>Divertits</b>Jocs per oblidar una estona els problemes.</li>
+      </ol>
+      <p class="phase-note">Aquests exercicis poden ser individuals o en grup. El watsu i les flotacions assistides s’han de fer amb molta cura i amb el consentiment de la persona.</p>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== OBESITAT ===================== -->
+<section id="obesitat" class="sec pop" data-pop="obe">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.3 Adults</div>
+      <h2>Persones amb obesitat</h2>
+      <p>El sobrepès és un excés de pes; l’obesitat és un excés de greix corporal que sovint comporta una pèrdua significativa de salut. Moltes activitats terrestres (córrer, spinning, step) estan contraindicades o no s’adapten a la seva morfologia; a l’aigua, en canvi, deixen de notar el propi pes.</p>
+    </div>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <div class="cols2">
+        <div class="block"><h4>Què senten a l’aigua</h4><ul class="aq-list pro"><li>Deixen de notar el propi pes: descans per a les cames.</li><li>Llibertat de moviment.</li><li>Flotació més fàcil: el greix sura més que el múscul.</li></ul></div>
+        <div class="block"><h4>Beneficis de l’entrenament aquàtic</h4><ol class="aq-list"><li>L’aigua els cobreix.</li><li>Inclusió.</li><li>La flotació redueix el pes sobre les articulacions.</li><li>Menys risc de lesions i caigudes.</li><li>Llibertat de moviments.</li><li>La pressió hidrostàtica ajuda al retorn venós.</li><li>Menys sobrecàrrega per al cor.</li></ol></div>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <h4 class="aq-h4">10 consideracions especials</h4>
+      <ol class="ten">
+        <li>Facilitar l’accés i la sortida de la piscina.</li>
+        <li>Temperatura de l’aigua adequada al tipus de classe.</li>
+        <li>L’aigua molt calenta és un problema.</li>
+        <li>Evitar les hores més càlides del dia.</li>
+        <li>Exercicis apropiats: parts aeròbiques i parts de força.</li>
+        <li>Moviments alternatius i molta individualització.</li>
+        <li>Exercicis moderats per a principiants i més desafiants per als avançats.</li>
+        <li>Varietat per mantenir les classes divertides i motivadores.</li>
+        <li>Varietat per treballar tots els grups musculars de manera equilibrada.</li>
+        <li>Fer servir les lleis físiques de l’aigua per augmentar o reduir la intensitat.</li>
+      </ol>
+      <div class="cols2 aq-mt">
+        <div class="block"><h4>A l’hora d’escollir els exercicis</h4><ul class="aq-list"><li>No totes les persones amb sobrepès tenen una condició física baixa.</li><li>Alguns exercicis cardiovasculars, de força i de flexibilitat necessiten adaptacions.</li><li>Els exercicis de baix impacte són els més recomanats, segons la profunditat.</li><li>Algunes persones necessiten més estímul per participar (vergonya, no saber nedar…).</li><li>Guiar molt i explicar molt bé els exercicis.</li></ul></div>
+        <div class="block"><h4>Claus de l’èxit</h4><ul class="aq-list pro"><li>Motivar i mostrar entusiasme.</li><li>No jutjar.</li><li>Centrar-se en el procés (fer bé els exercicis), no en el resultat (perdre pes).</li><li>Programes segurs, eficaços i no lesius.</li><li>Variar els mètodes i adaptar-los.</li><li>Estimular la socialització i un estil de vida saludable.</li></ul></div>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== GENT GRAN ===================== -->
+<section id="gent-gran" class="sec pop" data-pop="gg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Població · 4.4</div>
+      <h2>Gent gran</h2>
+      <p>La tercera edat comença aproximadament als 65 anys. L’objectiu de les sessions és <b>mantenir una qualitat de vida funcional adequada</b>.</p>
+    </div>
+    <div class="subtabs" role="tablist"></div>
+    <div class="subpanel" data-sub="carac">
+      <div class="facts">
+        <div><b>29–31 °C</b><span>Uns 2 °C per sobre de l’ambient</span></div>
+        <div><b>45 min</b><span>Amb una part principal d’uns 30 min</span></div>
+        <div><b>2–3</b><span>Sessions per setmana</span></div>
+        <div><b>30→80 %</b><span>De la FC màxima, progressivament</span></div>
+      </div>
+      <h4 class="aq-h4">Beneficis de l’aigua</h4>
+      <ol class="ten">
+        <li>Baix risc de caigudes, lesions i fractures.</li>
+        <li>Baix risc de lesions durant l’exercici: poca tensió articular i sense impactes.</li>
+        <li>Les articulacions no aguanten tant de pes.</li>
+        <li>Alleuja el dolor i la inflamació.</li>
+        <li>Afavoreix el moviment articular, fins i tot en plans impossibles fora de l’aigua.</li>
+        <li>Treball cardiorespiratori; pot ajudar a regular la pressió arterial.</li>
+        <li>Augmenta el nivell d’oxidació.</li>
+        <li>Tonificació i resistència aeròbica a baixa intensitat.</li>
+        <li>Treball de la flexibilitat.</li>
+        <li>Moment de relacions socials.</li>
+        <li>Efecte massatge que ajuda al retorn venós i a la circulació.</li>
+        <li>Eina per mantenir o baixar el pes.</li>
+      </ol>
+      <h4 class="aq-h4 aq-mt">Continguts</h4>
+      <ul class="chips"><li>Mobilitat articular</li><li>Exercicis funcionals</li><li>Equilibris</li><li>Coordinació oculomanual</li><li>Exercicis respiratoris</li><li>Exercicis i jocs de memòria</li><li>Exercicis i jocs de socialització</li></ul>
+    </div>
+    <div class="subpanel" data-sub="treball">
+      <div class="cols2">
+        <div class="block"><h4>Recomanacions pràctiques</h4><ul class="aq-list">
+          <li>Relació propera entre professor i participants.</li>
+          <li>Escalfament i tornada a la calma més llargs: l’organisme envellit necessita més temps per adaptar-se.</li>
+          <li>Intensitat condicionada per la dificultat motriu i l’esforç cardiovascular.</li>
+          <li>Cadascú al seu ritme, sense passar el llindar del dolor i controlant el pols.</li>
+          <li><b>Correcció:</b> no posar ningú en evidència; repetir la consigna per a tot el grup.</li>
+          <li><b>Motivació:</b> reforç positiu i bona comunicació.</li>
+          <li><b>Espai</b> sense barreres arquitectòniques i <b>material</b> amb temps per explorar-lo.</li>
+        </ul></div>
+        <div class="block warnb"><h4>Contraindicacions i precaucions</h4><ul class="aq-list con">
+          <li><b>Problemes oculars:</b> no submergir el cap ni fer moviments violents.</li>
+          <li><b>Problemes auditius:</b> no submergir el cap o fer servir taps.</li>
+          <li><b>Hipertensió:</b> atenció als símptomes de cansament.</li>
+          <li><b>Artrosi avançada:</b> no fer exercici en moments de màxim dolor; aigua per sobre de 28 °C, sense impactes i escalfant bé les articulacions.</li>
+          <li><b>Marejos</b> per les cervicals: evitar la hiperextensió de la columna.</li>
+          <li><b>Dolor lumbar i ciàtica:</b> genolls sempre flexionats en els exercicis drets.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="subpanel" data-sub="sessio"><div class="psess"></div></div>
+    <div class="subpanel" data-sub="act"><div class="pacts"></div></div>
+  </div>
+</section>
+
+<!-- ===================== ACTIVITATS ===================== -->
+<section id="activitats" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">A la piscina</div>
+      <h2>Banc d’activitats</h2>
+      <p>Activitats lúdiques i recreatives per a cada població. Filtra-les per població, objectiu, part de la sessió, agrupament, intensitat, lloc i material. Cada activitat té un esquema vist des de dalt.</p>
+    </div>
+    <div class="jf" id="filters"></div>
+    <div class="games" id="games"></div>
+    <p class="src">Activitats elaborades a partir dels continguts dels apunts per a cada població. Les de les embarassades segueixen les pautes de les guies citades a <a href="#fonts">Fonts</a>. Adapta sempre la intensitat al grup.</p>
+  </div>
+</section>
+
+<!-- ===================== DISSENYA ===================== -->
+<section id="dissenya" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">A la piscina</div>
+      <h2>Dissenya una sessió</h2>
+      <p>Tria una població i el planificador et proposa una sessió amb la seva estructura, les dades clau i activitats del banc per a cada part. Canvia les activitats que vulguis i imprimeix-la.</p>
+    </div>
+    <div class="pl-pick" id="pl-pick" role="group" aria-label="Tria la població"></div>
+    <div id="planner"></div>
+  </div>
+</section>
+
+<!-- ===================== VOCABULARI ===================== -->
+<section id="vocabulari" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Consulta</div>
+      <h2>Vocabulari</h2>
+    </div>
+    <dl class="gloss">
+      <div><dt>Hipogravitació</dt><dd>Reducció del pes aparent del cos dins l’aigua per l’empenta de flotació.</dd></div>
+      <div><dt>Pressió hidrostàtica</dt><dd>Pressió que exerceix l’aigua sobre el cos submergit; augmenta amb la profunditat.</dd></div>
+      <div><dt>Retorn venós</dt><dd>Tornada de la sang de les extremitats cap al cor; la pressió de l’aigua l’afavoreix.</dd></div>
+      <div><dt>Percepció kinestèsica</dt><dd>Sensació de la posició i el moviment del propi cos.</dd></div>
+      <div><dt>Vasoconstricció / vasodilatació</dt><dd>Estrenyiment o eixamplament dels vasos sanguinis, amb l’aigua freda o calenta.</dd></div>
+      <div><dt>Analgèsic</dt><dd>Que calma o elimina el dolor.</dd></div>
+      <div><dt>Matronatació</dt><dd>Activitat aquàtica de nadons amb l’acompanyament d’un adult de referència.</dd></div>
+      <div><dt>Reflex natatori i reflex amniòtic</dt><dd>Reflexos dels primers mesos: moviments de propulsió i tancament de la glotis en contacte amb l’aigua a la cara.</dd></div>
+      <div><dt>Pronació / supinació</dt><dd>Posició panxa avall (ventral) o panxa amunt (dorsal).</dd></div>
+      <div><dt>Material de llast</dt><dd>Material que s’enfonsa o afegeix pes, com les anelles d’immersió.</dd></div>
+      <div><dt>Manovelles</dt><dd>Halteres flotants que ofereixen resistència en moure-les dins l’aigua.</dd></div>
+      <div><dt>Pullboy</dt><dd>Flotador en forma de vuit que es col·loca entre les cames.</dd></div>
+      <div><dt>Aquayoga</dt><dd>Postures de ioga fetes a l’aigua, centrades en la respiració i les sensacions.</dd></div>
+      <div><dt>Aquadance</dt><dd>Ball coreografiat a l’aigua amb música.</dd></div>
+      <div><dt>Watsu</dt><dd>Teràpia aquàtica que combina estiraments del shiatsu, girs, rotacions i pressions.</dd></div>
+      <div><dt>Test de la parla</dt><dd>Mètode per controlar la intensitat: si es pot parlar mentre es fa l’exercici, la intensitat és moderada.</dd></div>
+      <div><dt>FC (freqüència cardíaca)</dt><dd>Batecs per minut; serveix per regular la intensitat (per exemple, 50–70 % amb persones amb obesitat).</dd></div>
+      <div><dt>Sòl pèlvic</dt><dd>Conjunt de músculs que tanquen la pelvis per sota i sostenen la bufeta, l’úter i el recte.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===================== FONTS ===================== -->
+<section id="fonts" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Consulta</div>
+      <h2>Fonts</h2>
+    </div>
+    <h3 class="aq-h4">Font principal</h3>
+    <ul class="refs nob"><li>Martín, N. <i>M5 – Activitats fisicoesportives individuals. UF1: Metodologia de les activitats físiques individuals (UF3: Dinamització d’activitats fisicoesportives en el medi aquàtic). Beneficis de l’aigua i poblacions diana.</i> Apunts del mòdul, IEB.</li></ul>
+    <h3 class="aq-h4 aq-mt">Bibliografia de l’apartat d’embarassades</h3>
+    <ol class="refs">
+      <li>American College of Obstetricians and Gynecologists (2020). Physical activity and exercise during pregnancy and the postpartum period. ACOG Committee Opinion No. 804. <i>Obstetrics &amp; Gynecology</i>, 135(4), e178–e188. <a href="https://pubmed.ncbi.nlm.nih.gov/32217980/">pubmed.ncbi.nlm.nih.gov/32217980</a></li>
+      <li>Mottola, M. F., Davenport, M. H., Ruchat, S.-M., et al. (2018). 2019 Canadian guideline for physical activity throughout pregnancy. <i>British Journal of Sports Medicine</i>, 52, 1339–1346. <a href="https://doi.org/10.1136/bjsports-2018-100056">doi.org/10.1136/bjsports-2018-100056</a></li>
+      <li>Rodríguez-Blanque, R., et al. (2020). Influence of a water-based exercise program in the rate of spontaneous birth: a randomized clinical trial. <i>International Journal of Environmental Research and Public Health</i>, 17(3), 795. <a href="https://doi.org/10.3390/ijerph17030795">doi.org/10.3390/ijerph17030795</a></li>
+      <li>Effectiveness of moderate-intensity aerobic water exercise during pregnancy on quality of life and postpartum depression: a multi-center, randomized controlled trial. Article d’accés obert a PubMed Central. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8198819/">ncbi.nlm.nih.gov/pmc/articles/PMC8198819</a></li>
+      <li>Bacchi, M., Mottola, M. F., Perales, M., Refoyo, I., i Barakat, R. (2018). Aquatic activities during pregnancy prevent excessive maternal weight gain and preserve birth weight: a randomized clinical trial. <i>American Journal of Health Promotion</i>, 32(3), 729–735. <a href="https://www.researchgate.net/publication/314462958">researchgate.net/publication/314462958</a></li>
+      <li>Effectiveness and safety of moderate-intensity aerobic water exercise during pregnancy for reducing use of epidural analgesia during labor: protocol for a randomized clinical trial (2018). <i>BMC Pregnancy and Childbirth</i>, 18. <a href="https://link.springer.com/article/10.1186/s12884-018-1715-3">doi.org/10.1186/s12884-018-1715-3</a></li>
+      <li>Pregnant women maintain body temperatures within safe limits during moderate-intensity aqua-aerobic classes conducted in pools heated up to 33 degrees Celsius: an observational study. Estudi observacional. <a href="https://www.researchgate.net/publication/281744113">researchgate.net/publication/281744113</a></li>
+      <li>Therapeutic aquatic exercise in pregnancy: a systematic review and meta-analysis (2022). Metaanàlisi de 17 assaigs clínics. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8836459/">pmc.ncbi.nlm.nih.gov/articles/PMC8836459</a></li>
+    </ol>
+    <p class="src">Les referències s’han consultat a través dels resums i les fitxes bibliogràfiques disponibles en línia; les que no tenen autor indicat es citen pel títol. Abans de fer servir aquest material amb embarassades reals, cal seguir sempre les indicacions del personal sanitari.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<nav class="tabbar" aria-label="Navegació ràpida">
+  <a href="#inici" data-k="inici"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inici</a>
+  <a href="#poblacions" data-k="poblacions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M13 20c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4"/></svg>Poblacions</a>
+  <a href="#activitats" data-k="activitats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0"/><circle cx="12" cy="7" r="3"/></svg>Activitats</a>
+  <a href="#dissenya" data-k="dissenya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Sessió</a>
+  <button type="button" id="tb-menu" data-k="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button>
+</nav>
+
+<div class="sov" id="sov" hidden>
+  <div class="sov-panel" role="dialog" aria-modal="true" aria-label="Cerca">
+    <div class="sbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="sq" type="search" placeholder="Cerca poblacions, activitats, termes…" autocomplete="off" spellcheck="false" aria-label="Cerca">
+      <button type="button" class="sclose" id="sclose">Tanca</button>
+    </div>
+    <div class="sres-wrap"><p class="scount" id="scount"></p><ul class="res" id="sres"></ul></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap"><a href="../index.html">Esports Individuals</a> · Aigua per a tothom · Material docent de suport del mòdul 5, basat en els apunts de Núria Martín (IEB).</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Poblacions ---------- */
+  var POPS = {
+    nad:{n:"Nadons", sub:"4–36 mesos", sec:"nadons", t:[32.5,34], temp:"32,5–34 °C", dur:"30–40 min", freq:"—", int:"Molt suau, al ritme del nadó", obj:"Familiarització, seguretat i vincle afectiu", prec:"Progressions molt lentes; mai forçar una immersió",
+      parts:[{k:"esc", m:8, t:"Ritual d’entrada i familiarització", d:"Cançó de benvinguda, entrada amb l’acompanyant i primer contacte amb l’aigua."},{k:"pri", m:22, t:"Agafades, formes jugades i immersions", d:"Exercicis d’agafada, jocs amb material i immersions assistides només si el nadó ho accepta."},{k:"cal", m:7, t:"Relaxació, ritual de sortida i feedback", d:"Bressol a l’aigua, cançó de comiat i comentaris amb les famílies."}],
+      warn:["Aigua a 32,5–34 °C i sense corrents d’aire.","El monitor dins l’aigua, a l’alçada del nadó.","Si el nadó plora o té fred, s’acaba l’activitat."]},
+    inf:{n:"Infants i joves", sub:"3–16 anys", sec:"infants", t:null, temp:"—", dur:"45–60 min", freq:"Fins a 3 per setmana", int:"Augmenta progressivament", obj:"Supervivència, autonomia i tècnica", prec:"Adaptar-se a la maduresa; casquet, ulleres i dutxa",
+      parts:[{k:"esc", m:10, t:"Part preparatòria", d:"Entrada, explicació dels objectius i escalfament jugat."},{k:"pri", m:40, t:"Part principal", d:"Jocs i tasques de supervivència, autonomia o tècnica segons la fase de cada grup."},{k:"cal", m:10, t:"Tornada a la calma i balanç", d:"Joc tranquil, flotacions i què hem après avui."}],
+      warn:["La intensitat augmenta poc a poc.","Casquet i ulleres; dutxa abans i després.","Crema solar si la sessió és a l’aire lliure."]},
+    emb:{n:"Embarassades", sub:"Embaràs sense complicacions", sec:"embarassades", t:[28,30], temp:"28–30 °C [4, 6]", dur:"45 min [4, 5]", freq:"3 per setmana [4]", int:"Moderada (test de la parla) [2]", obj:"Benestar, condició física i preparació per al part", prec:"Senyals d’alerta; sense busseig, salts ni contacte",
+      parts:[{k:"esc", m:10, t:"Escalfament", d:"Caminar a l’aigua i mobilitat suau d’espatlles, malucs i turmells."},{k:"pri", m:25, t:"Part aeròbica i de força", d:"Aquagym de baix impacte i tonificació amb material, a intensitat moderada."},{k:"cal", m:10, t:"Relaxació i sòl pèlvic", d:"Flotacions amb xurros, respiració i exercicis de sòl pèlvic."}],
+      warn:["Aprovació prèvia del personal sanitari.","Aturar si hi ha falta d’aire, mareig, dolor, contraccions, sagnat o pèrdua de líquid.","Hidratació i entrades i sortides per l’escala."]},
+    est:{n:"Persones estressades", sub:"Adults", sec:"estres", t:null, temp:"—", dur:"30–60 min", freq:"—", int:"Alternar moments intensos i relaxats", obj:"Relaxació, descontracció i diversió", prec:"Respectar el ritme de cadascú i el consentiment en les flotacions assistides",
+      parts:[{k:"esc", m:10, t:"Entrada i respiració", d:"Descontracció d’espatlles i coll i exercicis de respiració."},{k:"pri", m:30, t:"Alliberar tensió i divertir-se", d:"Aquadance, jocs actius per alliberar adrenalina i postures d’aquayoga."},{k:"cal", m:15, t:"Relaxació", d:"Flotacions, watsu per parelles i respiració lenta."}],
+      warn:["Durades orientatives: els apunts no en fixen.","Música i ambient tranquil a la tornada a la calma.","Consentiment abans de qualsevol contacte en el watsu."]},
+    obe:{n:"Persones amb obesitat", sub:"Adults", sec:"obesitat", t:null, temp:"No massa calenta", dur:"40–45 min", freq:"—", int:"50–70 % de la FC", obj:"Treball aeròbic i de força, i adherència a l’exercici", prec:"Accés fàcil a la piscina; no jutjar; centrar-se en el procés",
+      parts:[{k:"esc", m:6, t:"Escalfament", d:"5–7 min de marxa i mobilitat."},{k:"pri", m:25, t:"Treball aeròbic", d:"20–30 min entre el 50 i el 70 % de la FC: intervals, circuits i jocs."},{k:"pri", o:"for", m:6, t:"Força i tonificació", d:"5–7 min amb manovelles, planxes i el propi pes."},{k:"cal", m:5, t:"Estiraments", d:"Uns 5 min al bord o amb xurros."}],
+      warn:["Evitar l’aigua molt calenta i les hores més càlides.","Exercicis de baix impacte i moviments alternatius.","Guiar molt i explicar bé cada exercici."]},
+    gg:{n:"Gent gran", sub:"A partir de 65 anys", sec:"gent-gran", t:[29,31], temp:"29–31 °C", dur:"45 min", freq:"2–3 per setmana", int:"Del 30 al 80 % de la FC", obj:"Mantenir una qualitat de vida funcional", prec:"Contraindicacions: ulls, oïda, hipertensió, artrosi, cervicals i lumbars",
+      parts:[{k:"esc", m:8, t:"Escalfament llarg", d:"Mobilitat articular i jocs de socialització."},{k:"pri", m:30, t:"Part principal", d:"Exercicis funcionals, equilibri, coordinació i memòria."},{k:"cal", m:7, t:"Tornada a la calma llarga", d:"Respiració i relaxació."}],
+      warn:["Escalfament i tornada a la calma més llargs.","Cadascú al seu ritme, sense dolor.","Corregir repetint la consigna a tot el grup."]}
+  };
+
+  /* ---------- Banc d’activitats ---------- */
+  var STAGES = {nad:"Nadons", inf:"Infants i joves", emb:"Embarassades", est:"Estressades", obe:"Amb obesitat", gg:"Gent gran"};
+  var ITEM_W = ["activitat", "activitats", "Una activitat a l’atzar", "Cap activitat"];
+  var S_LABEL = "Població", S_FMT = function(v){ return STAGES[v]; };
+  var OBJ = {fam:"Familiarització", imm:"Immersió", rel:"Relaxació", res:"Respiració", mob:"Mobilitat", equ:"Equilibri", car:"Resistència aeròbica", for:"Força i tonificació", coo:"Coordinació", soc:"Socialització", mem:"Memòria i atenció"};
+  var PARTS = {esc:"Escalfament", pri:"Part principal", cal:"Tornada a la calma"};
+  var GAMES = [
+    {n:"Cançó d’entrada", s:["nad"], o:["fam","soc"], m:"Cap.", c:"Famílies i nadons s’asseuen al bord. Amb una cançó de benvinguda, cada adult mulla les mans, els peus, la panxa i el clatell del nadó i, a la tornada final, entra a l’aigua amb ell en braços.", v:"Dir el nom de cada nadó a la cançó; entrar per l’escala o el tobogan petit.", k:"El ritual sempre és igual: la repetició dona seguretat."},
+    {n:"La regadora", s:["nad"], o:["fam","imm"], m:"Regadores o gots de plàstic.", c:"L’adult fa ploure suaument sobre les mans, les espatlles i el clatell del nadó. Abans de mullar la cara, sempre la mateixa paraula: «Un, dos, tres… aigua!».", v:"Pluja més forta; és el nadó qui fa ploure sobre l’adult.", k:"La paraula senyal prepara les futures immersions assistides."},
+    {n:"L’avió i la cadireta", s:["nad"], o:["fam","equ"], m:"Cap.", c:"L’adult practica agafades: l’avió (nadó panxa avall, subjectat per sota les aixelles, desplaçant-se en zig-zag) i la cadireta (nadó assegut a l’avantbraç, de cara a la sala). Es passa d’una a l’altra a poc a poc.", v:"Avió que «aterra» a la vora; cadireta que gira.", k:"Agafades fermes i cara del nadó sempre fora de l’aigua."},
+    {n:"El coixí d’aigua", s:["nad"], o:["rel","equ"], m:"Cap o un xurro.", c:"El nadó flota panxa amunt amb el clatell recolzat a l’espatlla o a la mà de l’adult, amb les orelles dins l’aigua. L’adult camina a poc a poc i canta fluix.", v:"Amb un xurro sota l’esquena; adult i nadó es miren als ulls.", k:"Si el nadó es tensa, es torna a la posició vertical i s’hi torna més tard."},
+    {n:"Pesquem joguines", s:["nad"], o:["coo","fam"], m:"Joguines flotants de colors.", c:"Hi ha joguines surant per la piscina. L’adult desplaça el nadó en posició ventral fins a cada joguina perquè l’agafi, l’empenyi o la colpegi amb les mans.", v:"Portar les joguines a una cistella a la vora; joguines que fan soroll.", k:"Estimula l’atenció i la coordinació ull-mà."},
+    {n:"Immersió amb senyal", s:["nad"], o:["imm"], m:"Cap.", c:"Amb el nadó de cara, l’adult diu la paraula senyal, li bufa suaument a la cara i el submergeix un instant (1–2 segons) per tornar-lo a pujar de seguida, amb un somriure i una abraçada.", v:"Passar per sota d’un xurro; immersió fins a les mans del monitor.", k:"Només si el nadó ho accepta i poques vegades per sessió. Mai forçar."},
+    {n:"El matalàs i el tobogan", s:["nad"], o:["coo","fam"], m:"Matalàs flotant i tobogan petit.", c:"Els infants de 12 a 36 mesos gategen sobre el matalàs, s’hi asseuen i, quan volen, salten o rellisquen cap als braços de l’adult.", v:"Salt de cara o d’esquena; caminar pel matalàs donant la mà.", k:"La iniciativa és de l’infant; l’adult sempre a l’abast."},
+    {n:"Tresors del fons", s:["nad","inf"], o:["imm","coo"], m:"Anelles i joguines que s’enfonsin.", c:"A la zona menys fonda es deixen anar joguines que s’enfonsen. Els infants de 24 a 36 mesos, i també els més grans, les van a buscar amb la cara a l’aigua o fent una immersió voluntària.", v:"Recollir només un color; portar-les a l’acompanyant.", k:"Immersions voluntàries: qui no vol, les recull amb el peu o la mà."},
+    {n:"Bressol a l’aigua", s:["nad"], o:["rel","soc"], m:"Cap.", c:"L’adult abraça el nadó contra el pit i el gronxa suaument mentre tot el grup canta la cançó de comiat. Al final, sortida per l’escala.", v:"Gronxar panxa amunt; cançó amb els noms dels nadons.", k:"La sortida també és un ritual: tranquil·la i sempre igual."},
+    {n:"El ball dels animals", s:["inf"], o:["fam","soc"], m:"Música.", c:"Amb música, el grup es desplaça imitant animals que diu el monitor: cranc (de costat), granota (saltant), pingüí (passes curtes) o balena (bufant aigua).", v:"Els infants proposen l’animal; quan para la música, tothom quiet com una estàtua.", k:"Escalfament divertit que treu la por a mullar-se."},
+    {n:"Relleus amb flotadors", s:["inf","obe"], o:["car","coo"], m:"Planxes, xurros i pullboys.", c:"Equips en fila. Cada participant porta un material diferent fins a l’altra banda (planxa, xurro o pullboy) i el dona al següent.", v:"Transportar-lo sense mans; anar d’esquena.", k:"Molts relleus curts: pocs temps d’espera."},
+    {n:"Busca i rescata", s:["inf"], o:["imm"], m:"Anelles de colors i un cubell per equip.", c:"Al fons hi ha anelles. Cada equip té un color i un cubell a la vora; han de rescatar les seves anelles d’una en una.", v:"Dues anelles per immersió; les de l’altre color resten.", k:"Pujar a respirar entre anella i anella."},
+    {n:"Pilota-xurro", s:["inf","est","obe"], o:["coo","soc","car"], m:"Un xurro per persona i una pilota tova.", c:"Dos equips intenten portar la pilota fins a la porteria contrària empenyent-la només amb el xurro, sense tocar-la amb les mans.", v:"Dues pilotes; porteria flotant.", k:"Prohibit aixecar el xurro per sobre de l’espatlla."},
+    {n:"Circuit d’aventura aquàtic", s:["inf"], o:["coo","fam"], m:"Tobogan, matalàs, aros i xurros.", c:"Recorregut per estacions: baixar pel tobogan, travessar el matalàs, passar per dins d’un aro i tornar amb el xurro.", v:"Canviar l’ordre; fer-lo per parelles.", k:"Un infant per estació i el monitor a l’estació més exigent."},
+    {n:"Estàtues que suren", s:["inf","gg"], o:["rel","equ"], m:"Música suau.", c:"Mentre sona la música, es desplacen lliurement; quan para, el monitor diu una figura per flotar o per mantenir l’equilibri: estrella, bolet, cadira, flamenc.", v:"Figures per parelles; amb els ulls tancats.", k:"Tornada a la calma: ritme cada vegada més lent."},
+    {n:"Caminar per l’aigua", s:["emb","obe","gg"], o:["car","mob"], m:"Cap o manovelles.", c:"El grup camina per la zona on fa peu: endavant, enrere, de costat, amb passes llargues i amb els braços que acompanyen el moviment.", v:"Afegir manovelles; caminar en cercle i canviar de sentit.", k:"Escalfament de baix impacte; esquena recta."},
+    {n:"Aquagym de baix impacte", s:["emb","obe"], o:["car","coo"], m:"Música.", c:"Sessió guiada amb música de passos sense salts: marxa, obertures de cames, genolls amunt i braços que empenyen l’aigua, en blocs d’uns minuts.", v:"Augmentar la intensitat fent el moviment més ràpid o amb la mà oberta.", k:"Amb embarassades, intensitat que permeti parlar."},
+    {n:"Bicicleta amb xurro", s:["emb","obe","gg"], o:["car","for"], m:"Un xurro per persona.", c:"Amb el xurro sota les aixelles o com a seient, els participants pedalen dins l’aigua: endavant, enrere, ràpid i lent.", v:"Desplaçar-se pedalant; sprints curts de 20 segons.", k:"La resistència de l’aigua permet treballar sense impacte."},
+    {n:"Tonificació amb manovelles", s:["emb","obe","gg"], o:["for"], m:"Manovelles.", c:"Drets, amb l’aigua a l’alçada de les espatlles, empenyen les manovelles cap avall i les deixen pujar, obren i tanquen els braços i fan cercles.", v:"Manovelles més grans; ritme més ràpid.", k:"Com més superfície i velocitat, més resistència."},
+    {n:"Sòl pèlvic a la paret", s:["emb"], o:["for","res"], m:"Cap.", c:"Agafades al bord, les participants contrauen el sòl pèlvic mentre espiren i el relaxen mentre inspiren, primer lentament i després amb contraccions curtes.", v:"Fer-ho flotant amb xurros; combinar-ho amb balancejos de pelvis.", k:"Exercici recomanat cada dia durant l’embaràs."},
+    {n:"Flotació amb dos xurros", s:["emb","est","gg"], o:["rel","res"], m:"Dos xurros per persona.", c:"Cada participant flota panxa amunt amb un xurro sota el clatell i un altre sota els genolls. Respiració lenta i música suau.", v:"Per parelles, un dels dos desplaça suaument el company.", k:"Si estirada panxa amunt nota mareig, s’incorpora a poc a poc."},
+    {n:"Respiració de bombolles", s:["emb","est","gg"], o:["res","rel"], m:"Cap.", c:"Inspirar pel nas fora de l’aigua i espirar molt a poc a poc per la boca, primer fent bombolles a la superfície i després amb la boca dins l’aigua, comptant el temps de l’espiració.", v:"Acompanyar amb els braços; espirar fent un so.", k:"L’espiració llarga calma i ajuda a controlar l’esforç."},
+    {n:"Passa la pilota en rotllana", s:["emb","gg","obe"], o:["soc","coo"], m:"Una o dues pilotes toves.", c:"En rotllana, es passen la pilota dient el nom de qui la rep. Després, el nom d’una fruita, d’un color o d’una ciutat.", v:"Dues pilotes; passar-la per sobre o per sota de l’aigua.", k:"Ningú queda eliminat."},
+    {n:"Aquayoga: l’arbre i el guerrer", s:["est","emb"], o:["equ","rel","res"], m:"Xurros (opcional).", c:"Postures de ioga adaptades a l’aigua: l’arbre (un peu recolzat a la cama contrària), el guerrer (cames obertes, braços estirats) i la muntanya, mantenint cadascuna unes quantes respiracions.", v:"Amb un xurro com a suport; amb els ulls tancats.", k:"Centrar-se en la respiració i en les sensacions."},
+    {n:"Aquadance", s:["est","obe","gg"], o:["car","soc","coo"], m:"Música animada.", c:"Coreografia senzilla a l’aigua per blocs de 8 temps: passes, girs, braços que esquitxen i aplaudiments. Cada bloc es repeteix fins que surt sol.", v:"Els participants inventen un bloc; ball per parelles.", k:"La diversió és l’objectiu: oblidar les obligacions."},
+    {n:"Descontracció d’espatlles i coll", s:["est","gg"], o:["mob","rel"], m:"Cap.", c:"Amb l’aigua fins a les espatlles: pujar-les i deixar-les caure, cercles amb les espatlles, inclinacions suaus del cap i balanceig dels braços per sota l’aigua.", v:"Amb un xurro a les espatlles; amb música.", k:"Moviments lents i sense dolor; evitar estirar el coll enrere."},
+    {n:"Esquitxades a la pilota", s:["est","inf"], o:["car","soc"], m:"Una pilota gran flotant.", c:"Dos equips a banda i banda d’una línia imaginària. Sense tocar la pilota, l’han d’empènyer fent ones i esquitxades fins al camp contrari.", v:"Dues pilotes; només amb una mà.", k:"Allibera adrenalina i fa riure; no esquitxar a la cara."},
+    {n:"Watsu per parelles (iniciació)", s:["est"], o:["rel"], m:"Dos xurros per parella.", c:"Una persona flota panxa amunt amb xurros sota el clatell i els genolls. La parella la desplaça lentament fent ones i girs suaus, com si la gronxés. Després canvien.", v:"Amb música suau; amb els ulls tancats.", k:"Només amb consentiment; sense pressions ni estiraments forçats."},
+    {n:"Respiració quadrada flotant", s:["est"], o:["res","rel"], m:"Xurros.", c:"Flotant amb xurros, el grup segueix la veu del monitor: inspirar en 4 temps, retenir en 4, espirar en 4 i esperar en 4.", v:"Allargar els temps; fer-ho drets a la paret.", k:"Si costa retenir l’aire, se salta aquesta fase."},
+    {n:"El remolí relaxant", s:["est","gg"], o:["rel","soc"], m:"Cap.", c:"Tot el grup camina en cercle per crear un corrent. A la senyal, s’aturen, flotaran o s’estiren i es deixen portar pel corrent.", v:"Canviar el sentit; deixar-se portar amb un xurro.", k:"Sensació de massatge de tot el cos."},
+    {n:"Escalfament: marxa i mobilitat", s:["obe","gg"], o:["mob","car"], m:"Cap.", c:"Marxa per l’aigua combinada amb moviments de les grans articulacions: cercles de braços, aixecar genolls, obrir i tancar cames, rotacions de tronc.", v:"En cercle; amb música.", k:"Augmentar el ritme a poc a poc."},
+    {n:"Intervals de cursa a l’aigua", s:["obe"], o:["car"], m:"Rellotge visible o música per blocs.", c:"Amb l’aigua a la cintura o al pit, alternen 1 minut de córrer dins l’aigua amb força i 1 minut de caminar suau, durant uns quants blocs.", v:"Córrer en aigua fonda amb cinturó; intervals de 30 segons.", k:"Treball entre el 50 i el 70 % de la FC."},
+    {n:"Circuit per estacions", s:["obe","est"], o:["car","for"], m:"Xurros, manovelles i planxes.", c:"Quatre estacions d’uns 2 minuts: bicicleta amb xurro, salts suaus de peus junts, manovelles i empènyer la planxa. Rotació a la senyal.", v:"Les estacions les dissenyen els participants; per parelles.", k:"Cadascú tria la intensitat de cada estació."},
+    {n:"Empenta amb planxa", s:["obe","emb","gg"], o:["for"], m:"Una planxa per persona.", c:"Amb la planxa vertical dins l’aigua, l’empenyen endavant i l’estiren cap al cos, i després de costat a costat.", v:"Planxa més enfonsada (més resistència); caminant.", k:"Esquena recta i abdominals actius."},
+    {n:"Relleus de parelles amb xurro", s:["obe","inf"], o:["soc","car"], m:"Un xurro per parella.", c:"Per parelles, agafats al mateix xurro, travessen la piscina caminant o nedant i donen el relleu a la parella següent.", v:"Un remolca l’altre; anar d’esquena.", k:"Fomenta la cooperació i treu la vergonya."},
+    {n:"Estiraments al bord", s:["obe","gg","emb"], o:["mob","rel"], m:"Cap.", c:"Agafats al bord, estiren bessons, quàdriceps, isquiotibials i braços, mantenint cada posició uns segons amb respiració tranquil·la.", v:"Amb un xurro com a suport; per parelles.", k:"Sense rebots i sense dolor."},
+    {n:"Vòlei aquàtic tou", s:["obe","gg","est"], o:["soc","coo"], m:"Un globus o una pilota tova i una corda.", c:"Dos equips a banda i banda d’una corda. S’han de passar el globus per sobre de la corda sense que toqui l’aigua.", v:"Tres tocs obligatoris per equip; dues pilotes.", k:"Joc de molt baix impacte i molta rialla."},
+    {n:"Mobilitat articular amb música", s:["gg"], o:["mob"], m:"Música.", c:"De cap a peus, al ritme d’una cançó: cercles de canells, colzes i espatlles, rotacions de tronc, cercles de genolls i turmells.", v:"Amb xurro; el grup proposa moviments.", k:"Escalfament llarg i progressiu."},
+    {n:"Passeig de memòria", s:["gg"], o:["mem","car"], m:"Cap.", c:"Caminant per l’aigua, cadascú diu una paraula d’una categoria (fruites, pobles, cançons) sense repetir-ne cap. Qui s’encalla, canvia la manera de caminar.", v:"Repetir totes les paraules anteriors; categories més difícils.", k:"Treballa la memòria mentre es fa exercici aeròbic suau."},
+    {n:"Equilibri amb xurro", s:["gg"], o:["equ"], m:"Un xurro per persona.", c:"Drets, amb un xurro agafat davant: aixecar un peu, després l’altre, passar el pes d’una cama a l’altra i caminar sobre una línia imaginària.", v:"Sense xurro; amb els ulls tancats.", k:"A prop del bord i sense pressa."},
+    {n:"Colors i accions", s:["gg","inf"], o:["coo","mem"], m:"Pilotes o planxes de colors.", c:"Cada color vol dir una acció: vermell, aixecar la pilota; blau, passar-la a la dreta; groc, fer un gir. El monitor diu colors cada cop més de pressa.", v:"Afegir colors; dir dos colors seguits.", k:"Coordinació oculomanual i atenció."},
+    {n:"Exercicis funcionals a l’escala", s:["gg"], o:["for","equ"], m:"L’escala o un esglaó submergit.", c:"Pujar i baixar l’esglaó, passes laterals, posar-se de puntetes i de talons, agafats a la barana si cal.", v:"Més repeticions; amb un sol suport.", k:"Exercicis que serveixen per a la vida diària."},
+    {n:"La cadena de noms", s:["gg","est"], o:["soc","mem"], m:"Una pilota tova.", c:"En rotllana, qui té la pilota diu el seu nom i un gest. Tots el repeteixen i la pilota passa al següent, que diu tots els noms anteriors.", v:"Dir el nom i una afició; canviar de lloc.", k:"Ideal per a les primeres sessions."},
+    {n:"Relaxació en parelles", s:["gg"], o:["rel","soc"], m:"Dos xurros per persona.", c:"Una persona flota amb xurros i la parella li agafa les mans i camina enrere a poc a poc. Després canvien.", v:"Amb música; deixar-se portar pel corrent.", k:"Atenció a qui té marejos: posició semiasseguda."}
+  ];
+
+  /* g agrupament, i intensitat (1-3), e lloc, pt parts de la sessió, d esquema (vista des de dalt; la franja de baix és el bord) */
+  var MEDI = "aigua", OBJ_LABEL = "Objectiu", LLOC_LABEL = "Lloc";
+  var LLOC = {bord:"Des del bord", peu:"On fan peu", fonda:"Aigua fonda"};
+  var LEG_PAGE = {kl:"Acompanyant", k:"Participant"};
+  var META = {
+    "Cançó d’entrada": {g:"gg", i:1, e:"bord", pt:["esc"], d:[["ks",[[50,166],[110,166],[170,166],[230,166]],"l"],["baby",62,174],["baby",122,174],["baby",182,174],["baby",242,174],["T",160,90],["note",200,80],["a","M232 156 Q232 130 214 118","d"],["lbl",160,64,"cançó de benvinguda"]]},
+    "La regadora": {g:"par", i:1, e:"peu", pt:["esc","pri"], d:[["k",100,80,"l"],["baby",116,80],["k",220,80,"l"],["baby",236,80],["bub",118,66],["bub",122,58],["bub",238,66],["bub",242,58],["lbl",160,40,"«un, dos, tres… aigua!»"],["T",160,170]]},
+    "L’avió i la cadireta": {g:"par", i:1, e:"peu", pt:["pri"], d:[["k",80,90,"l"],["baby",98,90],["a","M108 90 l20 -14 l20 14 l20 -14 l20 14"],["lbl",140,64,"l’avió"],["k",240,110,"l"],["baby",254,104],["spin",246,108],["lbl",246,140,"la cadireta"]]},
+    "El coixí d’aigua": {g:"par", i:1, e:"peu", pt:["pri","cal"], d:[["k",110,80,"l"],["star",150,80],["a","M100 100 Q90 130 120 136","d"],["k",230,100,"l"],["noodle",250,90,250,120],["baby",262,104],["note",292,30]]},
+    "Pesquem joguines": {g:"par", i:1, e:"peu", pt:["pri"], d:[["ball",90,40],["ball",160,30],["ball",240,60],["ball",200,110],["ball",110,120],["k",120,80,"l"],["baby",136,74],["a","M144 72 Q190 56 228 62"],["basket",160,170,"cistella"]]},
+    "Immersió amb senyal": {g:"par", i:1, e:"peu", pt:["pri"], d:[["k",110,80,"l"],["baby",128,80],["bub",136,72],["bub",142,78],["k",230,80,"l"],["baby",212,80],["a","M150 80 Q170 100 196 82","d"],["lbl",160,50,"bufar · paraula senyal · 1–2 s"]]},
+    "El matalàs i el tobogan": {g:"pg", i:1, e:"peu", pt:["pri"], d:[["mat",90,50,140,50,"matalàs flotant"],["baby",120,70],["baby",160,64],["baby",200,76],["k",250,76,"l"],["a","M206 76 Q226 66 240 74"],["ks",[[80,130],[140,130]],"l"],["T",290,120]]},
+    "Tresors del fons": {g:"pg", i:2, e:"peu", pt:["pri"], d:[["ring2",80,50],["ring2",160,40],["ring2",230,60],["ring2",120,100],["ring2",210,110],["k",110,70],["k",190,80],["a","M116 76 L120 94"],["a","M196 88 L206 104"],["basket",160,170,"cubell"]]},
+    "Bressol a l’aigua": {g:"gg", i:1, e:"peu", pt:["cal"], d:[["ring",160,80,54,6,"l"],["baby",160,36],["baby",206,56],["baby",206,104],["baby",160,124],["baby",114,104],["baby",114,56],["note",292,30],["T",160,170]]},
+    "El ball dels animals": {g:"gg", i:2, e:"peu", pt:["esc"], d:[["ks",[[60,40],[130,80],[210,50],[260,110],[90,120],[180,130]]],["a","M68 40 h30"],["a","M136 84 l12 -12 l12 12 l12 -12"],["a","M216 56 l18 18"],["note",292,30],["T",160,170]]},
+    "Relleus amb flotadors": {g:"eq", i:3, e:"peu", pt:["pri"], d:[["relay",36,3,"a",290,"board"],["noodle",62,70,62,94],["relay",82,3,"b",290],["relay",128,3,"",290,"board"]]},
+    "Busca i rescata": {g:"eq", i:2, e:"peu", pt:["pri"], d:[["ring2",80,40],["ring2",150,28],["ring2",232,46],["ring2",270,96],["ring2",64,112],["ring2",206,120],["k",110,62,"a"],["k",206,84,"b"],["a","M110 72 Q100 120 92 156"],["a","M206 94 Q222 130 230 156"],["basket",90,170],["basket",230,170]]},
+    "Pilota-xurro": {g:"eq", i:3, e:"fonda", d:[["hoop",16,75,11],["hoop",304,75,11],["ks",[[70,40],[110,110],[150,70]],"a"],["ks",[[200,40],[230,110],[180,90]],"b"],["noodle",150,82,170,94],["ball",176,98],["a","M184 98 Q240 90 294 78","b"]], pt:["pri"]},
+    "Circuit d’aventura aquàtic": {g:"pg", i:2, e:"peu", pt:["pri"], cap:"1 Tobogan · 2 Travessar el matalàs · 3 Passar per l’aro · 4 Tornar amb el xurro", d:[["mat",30,20,40,30,""],["mat",110,40,80,40,""],["hoop",240,60,16],["noodle",120,130,200,130],["mk",50,14,"1"],["mk",150,32,"2"],["mk",240,36,"3"],["mk",160,112,"4"],["a","M70 40 Q90 50 106 56"],["a","M194 60 Q214 60 224 60"],["a","M256 70 Q280 110 214 124"],["a","M116 130 Q60 120 50 60"]]},
+    "Estàtues que suren": {g:"gg", i:1, e:"peu", pt:["cal"], d:[["star",80,70],["bolet",160,60],["k",240,80],["star",130,120],["k",220,130],["note",292,30],["T",160,170]]},
+    "Caminar per l’aigua": {g:"gg", i:1, e:"peu", pt:["esc"], d:[["ks",[[60,40],[60,80],[60,120]]],["a","M72 40H200"],["a","M200 80H72","d"],["k",230,120],["a","M242 120 l0 -26"],["lbl",160,24,"endavant · enrere · de costat"]]},
+    "Aquagym de baix impacte": {g:"gg", i:2, e:"peu", pt:["pri"], d:[["T",160,170],["row",60,50,260,50,5],["row",80,100,240,100,4],["spin",60,50],["spin",260,50],["note",292,30],["lbl",160,132,"sense salts"]]},
+    "Bicicleta amb xurro": {g:"gg", i:2, e:"fonda", pt:["pri"], d:[["noodle",60,40,60,64],["k",70,52],["spin",70,52],["noodle",160,80,160,104],["k",170,92],["spin",170,92],["noodle",250,40,250,64],["k",260,52],["a","M272 52h30"]]},
+    "Tonificació amb manovelles": {g:"gg", i:2, e:"peu", pt:["pri"], lg:{mball:"Manovella"}, d:[["row",70,60,250,60,4],["mball",58,60],["mball",82,60],["mball",118,60],["mball",142,60],["mball",178,60],["mball",202,60],["mball",238,60],["mball",262,60],["lbl",160,100,"empènyer avall · obrir i tancar"],["T",160,170]]},
+    "Sòl pèlvic a la paret": {g:"gg", i:1, e:"peu", pt:["cal","pri"], d:[["row",50,140,270,140,6],["bubs",50,128,8,2],["bubs",94,128,8,2],["bubs",138,128,8,2],["bubs",182,128,8,2],["bubs",226,128,8,2],["bubs",270,128,8,2],["lbl",160,90,"espirar i contraure · inspirar i relaxar"],["T",160,50]]},
+    "Flotació amb dos xurros": {g:"ind", i:1, e:"peu", pt:["cal"], d:[["noodle",60,52,100,52],["noodle",60,96,100,96],["star",80,74],["noodle",170,72,210,72],["noodle",170,116,210,116],["star",190,94],["noodle",240,30,280,30],["noodle",240,74,280,74],["star",260,52],["note",300,140]]},
+    "Respiració de bombolles": {g:"gg", i:1, e:"peu", pt:["cal","esc"], d:[["ring",160,80,50,6],["bubs",160,80,34,6],["T",160,170],["lbl",160,84,"espirar a poc a poc"]]},
+    "Passa la pilota en rotllana": {g:"gg", i:1, e:"peu", pt:["esc","cal"], d:[["ring",160,80,54,8],["ball",198,42],["a","M204 48 Q222 64 216 80","b"],["a","M214 120 Q192 136 168 136","b"],["lbl",160,84,"«Maria!»"]]},
+    "Aquayoga: l’arbre i el guerrer": {g:"gg", i:1, e:"peu", pt:["pri","cal"], d:[["star",80,70],["k",160,70],["k",240,70],["lbl",80,112,"l’arbre"],["lbl",160,112,"el guerrer"],["lbl",240,112,"la muntanya"],["T",160,170]]},
+    "Aquadance": {g:"gg", i:2, e:"peu", pt:["pri"], d:[["row",60,50,260,50,5],["row",80,100,240,100,4],["spin",110,50],["spin",210,50],["a","M80 100 l20 -10"],["a","M240 100 l-20 -10"],["note",292,30],["T",160,170]]},
+    "Descontracció d’espatlles i coll": {g:"gg", i:1, e:"peu", pt:["esc"], d:[["row",60,70,260,70,5],["spin",60,70],["spin",160,70],["spin",260,70],["lbl",160,112,"espatlles amunt i avall · cercles"],["T",160,170]]},
+    "Esquitxades a la pilota": {g:"eq", i:3, e:"peu", pt:["pri"], d:[["line",160,10,160,140],["ks",[[60,40],[90,90],[60,130]],"a"],["ks",[[260,40],[230,90],[260,130]],"b"],["ball",160,80],["a","M100 88 Q130 80 150 80"],["a","M220 92 Q190 98 172 84"],["bub",130,70],["bub",136,92],["bub",190,70],["bub",186,100]]},
+    "Watsu per parelles (iniciació)": {g:"par", i:1, e:"peu", pt:["cal"], d:[["noodle",90,52,130,52],["noodle",90,96,130,96],["star",110,74],["k",150,74,"a"],["a","M150 92 q30 20 60 0 t60 0","d"],["lbl",220,60,"ones i girs suaus"]], lg:{ka:"Qui desplaça", k:"Qui flota"}},
+    "Respiració quadrada flotant": {g:"gg", i:1, e:"peu", pt:["cal"], d:[["noodle",60,52,100,52],["noodle",60,96,100,96],["star",80,74],["noodle",200,52,240,52],["noodle",200,96,240,96],["star",220,74],["lbl",160,30,"4 · 4 · 4 · 4"],["T",160,170]]},
+    "El remolí relaxant": {g:"gg", i:1, e:"peu", pt:["cal"], d:[["ring",160,80,54,8],["rot",160,80,66],["star",160,80]]},
+    "Escalfament: marxa i mobilitat": {g:"gg", i:1, e:"peu", pt:["esc"], d:[["ks",[[60,50],[130,40],[200,50],[270,40],[90,110],[180,110]]],["a","M72 50h40"],["a","M142 40h40"],["spin",200,50],["spin",90,110],["T",160,170]]},
+    "Intervals de cursa a l’aigua": {g:"ind", i:3, e:"peu", pt:["pri"], d:[["lanes",[50,100]],["k",20,25],["a","M32 25H160"],["a","M160 25H300","d"],["k",20,75],["a","M32 75H160"],["a","M160 75H300","d"],["k",20,125],["a","M32 125H160"],["a","M160 125H300","d"],["clock",160,170],["lbl",96,14,"1 min fort"],["lbl",230,14,"1 min suau"]]},
+    "Circuit per estacions": {g:"pg", i:2, e:"peu", pt:["pri"], cap:"1 Bicicleta amb xurro · 2 Salts suaus · 3 Manovelles · 4 Empènyer la planxa", d:[["noodle",60,40,60,64],["k",70,52],["k",230,52],["mball",68,120],["k",80,120],["board",240,120],["k",226,120],["mk",40,24,"1"],["mk",210,24,"2"],["mk",40,100,"3"],["mk",210,100,"4"],["rot",160,85,40]]},
+    "Empenta amb planxa": {g:"ind", i:2, e:"peu", pt:["pri"], d:[["k",80,60],["board",96,60],["a","M106 60h30"],["a","M136 66h-30","d"],["k",220,100],["board",236,100],["a","M236 86v-20"],["a","M236 114v20"]]},
+    "Relleus de parelles amb xurro": {g:"par", i:2, e:"peu", pt:["pri"], d:[["noodle",30,40,30,64],["k",22,40],["k",22,64],["a","M40 52H290"],["noodle",30,110,30,134],["k",22,110,"a"],["k",22,134,"a"],["a","M40 122H290"]]},
+    "Estiraments al bord": {g:"ind", i:1, e:"bord", pt:["cal"], d:[["row",50,140,270,140,6],["lbl",160,100,"bessons · quàdriceps · isquiotibials"],["T",160,50]]},
+    "Vòlei aquàtic tou": {g:"eq", i:2, e:"peu", pt:["pri"], lg:{hbar:"Corda"}, d:[["hbar",160,10,160,140],["ks",[[70,40],[100,90],[70,130]],"a"],["ks",[[250,40],[220,90],[250,130]],"b"],["balloon",100,90],["a","M110 70 Q160 10 210 70","b"]]},
+    "Mobilitat articular amb música": {g:"gg", i:1, e:"peu", pt:["esc"], d:[["ring",160,80,54,8],["spin",160,26],["spin",214,80],["spin",106,80],["note",292,30],["T",160,170]]},
+    "Passeig de memòria": {g:"gg", i:2, e:"peu", pt:["pri"], d:[["ks",[[60,50],[120,40],[200,50],[260,90],[180,120],[90,110]]],["a","M72 50h36"],["a","M212 54l36 26"],["a","M168 120h-60"],["lbl",160,84,"«poma!» «pera!» «figa!»"]]},
+    "Equilibri amb xurro": {g:"ind", i:1, e:"peu", pt:["pri"], d:[["noodle",60,60,100,60],["k",80,74],["noodle",150,60,190,60],["k",170,74],["noodle",240,60,280,60],["k",260,74],["line",20,120,300,120],["lbl",160,140,"caminar sobre una línia"]]},
+    "Colors i accions": {g:"gg", i:1, e:"peu", pt:["pri"], d:[["row",60,70,260,70,5],["ball",60,56],["ball",110,56],["ball",160,56],["ball",210,56],["ball",260,56],["T",160,170],["lbl",160,112,"«vermell!» · «blau!» · «groc!»"]]},
+    "Exercicis funcionals a l’escala": {g:"ind", i:2, e:"bord", pt:["pri"], d:[["bench",140,120,40,30],["k",160,110],["a","M160 100V70"],["a","M168 70V100","d"],["k",80,100],["a","M92 100h30"],["k",240,100],["lbl",160,60,"pujar i baixar l’esglaó"]], lg:{bench:"Esglaó"}},
+    "La cadena de noms": {g:"gg", i:1, e:"peu", pt:["esc"], d:[["ring",160,80,54,8],["ball",160,26],["a","M168 30 Q200 36 206 50","b"],["lbl",160,84,"«Joan, Pilar, Rosa…»"]]},
+    "Relaxació en parelles": {g:"par", i:1, e:"peu", pt:["cal"], lg:{ka:"Qui guia", k:"Qui flota"}, d:[["noodle",90,52,130,52],["noodle",90,96,130,96],["star",110,74],["k",160,74,"a"],["a","M172 74h80"]]}
+  };
+  var AGR = {ind:"Individual", par:"Parelles", pg:"Petits grups", eq:"Equips", gg:"Gran grup"};
+  var INT = {"1":"Calmat", "2":"Moderat", "3":"Intens"};
+  GAMES.forEach(function(gm){
+    var md = META[gm.n] || {};
+    gm.g = md.g || "gg"; gm.i = md.i || 2; gm.e = md.e || ""; gm.d = md.d || []; gm.lg = md.lg || {}; gm.cap = md.cap || ""; gm.pt = md.pt || [];
+    gm.mat = /^cap\b|opcional/i.test(gm.m) ? "sense" : "amb";
+  });
+
+  /* ---------- Esquemes dels jocs: vista des de dalt, 320 × 190 ---------- */
+  function jgR(n){ return Math.round(n * 10) / 10; }
+  function jgPt(cx, cy, r, deg){ var a = deg * Math.PI / 180; return jgR(cx + r * Math.cos(a)) + " " + jgR(cy + r * Math.sin(a)); }
+  function jgArc(cx, cy, r, a1, a2){ return "M" + jgPt(cx, cy, r, a1) + " A" + r + " " + r + " 0 " + (a2 - a1 > 180 ? 1 : 0) + " 1 " + jgPt(cx, cy, r, a2); }
+  function jgArrow(d, s){ return '<path class="jg-a' + (s ? " " + s : "") + '" d="' + d + '" marker-end="url(#' + (s === "b" ? "jg-ahb" : "jg-ah") + ')"/>'; }
+  function jgTxt(x, y, t, cls, anchor){ return '<text class="' + cls + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + '>' + t + '</text>'; }
+  var JG = {
+    k: function(a, u){
+      var x = a[0], y = a[1], t = a[2] || ""; u["k" + t] = 1;
+      return (t === "c" ? '<path class="jg-tail" d="M' + x + " " + (y + 6) + ' q5 6 0 11 t0 9"/>' : "") +
+        '<circle class="jg-k' + (t ? " " + t : "") + '" cx="' + x + '" cy="' + y + '" r="7"/>' +
+        (a[3] ? jgTxt(x, y + 0.5, a[3], "jg-kt") : "");
+    },
+    row: function(a, u){
+      var s = "", n = a[4];
+      for (var i = 0; i < n; i++){ var f = n === 1 ? 0 : i / (n - 1); s += JG.k([jgR(a[0] + (a[2] - a[0]) * f), jgR(a[1] + (a[3] - a[1]) * f), a[5], a[6] && a[6][i]], u); }
+      return s;
+    },
+    ring: function(a, u){
+      var s = "";
+      for (var i = 0; i < a[3]; i++){ var p = jgPt(a[0], a[1], a[2], -90 + i * 360 / a[3]).split(" "); s += JG.k([+p[0], +p[1], a[4]], u); }
+      return s;
+    },
+    ks: function(a, u){ return a[0].map(function(p){ return JG.k([p[0], p[1], a[1]], u); }).join(""); },
+    T: function(a, u){ u.T = 1; return '<rect class="jg-t" x="' + (a[0] - 9) + '" y="' + (a[1] - 9) + '" width="18" height="18" rx="4"/>' + jgTxt(a[0], a[1] + 0.5, "T", "jg-tt"); },
+    a: function(a, u){ u["a" + (a[1] || "")] = 1; return jgArrow(a[0], a[1]); },
+    rot: function(a, u){ u.a = 1; return jgArrow(jgArc(a[0], a[1], a[2], -70, 20)) + jgArrow(jgArc(a[0], a[1], a[2], 110, 200)); },
+    spin: function(a, u){ u.a = 1; return jgArrow(jgArc(a[0], a[1], 14, 150, 420)); },
+    link: function(a){ return '<polyline class="jg-link" points="' + a[0].map(function(p){ return p.join(","); }).join(" ") + '"/>'; },
+    ball: function(a, u){ u.ball = 1; return '<circle class="jg-ball" cx="' + a[0] + '" cy="' + a[1] + '" r="4.5"/>'; },
+    cone: function(a, u){ u.cone = 1; return '<path class="jg-cone" d="M' + a[0] + " " + (a[1] - 7) + "l6 12h-12z" + '"/>'; },
+    hoop: function(a, u){ u.hoop = 1; return '<circle class="jg-hoop" cx="' + a[0] + '" cy="' + a[1] + '" r="' + (a[2] || 12) + '"/>'; },
+    ring2: function(a, u){ u.ring2 = 1; return '<circle class="jg-ring" cx="' + a[0] + '" cy="' + a[1] + '" r="5"/>'; },
+    board: function(a, u){ u.board = 1; return '<rect class="jg-board" x="' + (a[0] - 6) + '" y="' + (a[1] - 9) + '" width="12" height="18" rx="3"/>'; },
+    noodle: function(a, u){ u.noodle = 1; return '<line class="jg-noodle" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '"/>'; },
+    mat: function(a, u){ u.mat = 1; return '<rect class="jg-mat" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '" rx="3"/>' + (a[4] ? jgTxt(a[0] + a[2] / 2, a[1] + a[3] + 13, a[4], "jg-lbl", "middle") : ""); },
+    wedge: function(a, u){ u.mat = 1; return JG.mat(a, u) + '<path class="jg-wedge" d="M' + (a[0] + 4) + " " + (a[1] + a[3] / 2) + "h" + (a[2] - 8) + '"/>' + '<path class="jg-wedge" d="M' + (a[0] + a[2] - 12) + " " + (a[1] + a[3] / 2 - 5) + "l6 5l-6 5" + '"/>'; },
+    bench: function(a, u){ u.bench = 1; return '<rect class="jg-bench" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '" rx="2"/>' + (a[4] ? jgTxt(a[0] + a[2] / 2, a[1] + a[3] + 13, a[4], "jg-lbl", "middle") : ""); },
+    bars: function(a, u){
+      u.bars = 1; var s = '<rect class="jg-bench" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '"/>';
+      for (var x = a[0] + 8; x < a[0] + a[2]; x += 8) s += '<line class="jg-bar" x1="' + x + '" y1="' + a[1] + '" x2="' + x + '" y2="' + (a[1] + a[3]) + '"/>';
+      return s + (a[4] ? jgTxt(a[0] + a[2] / 2, a[1] + a[3] + 13, a[4], "jg-lbl", "middle") : "");
+    },
+    rope: function(a, u){ u.rope = 1; return '<path class="jg-rope" d="' + a[0] + '"/>'; },
+    pin: function(a, u){ u.pin = 1; return '<circle class="jg-pin" cx="' + a[0] + '" cy="' + a[1] + '" r="4"/>'; },
+    target: function(a, u){ u.target = 1; var r = a[2] || 18; return '<circle class="jg-tg1" cx="' + a[0] + '" cy="' + a[1] + '" r="' + r + '"/><circle class="jg-tg2" cx="' + a[0] + '" cy="' + a[1] + '" r="' + jgR(r * .64) + '"/><circle class="jg-tg3" cx="' + a[0] + '" cy="' + a[1] + '" r="' + jgR(r * .3) + '"/>'; },
+    bub: function(a){ return '<circle class="jg-bub" cx="' + a[0] + '" cy="' + a[1] + '" r="2.6"/>'; },
+    bubs: function(a){
+      var s = "";
+      for (var i = 0; i < a[3]; i++){ var g = -90 + i * 360 / a[3]; [[0, 0], [7, 9], [13, -6]].forEach(function(o){ var p = jgPt(a[0], a[1], a[2] - o[0], g + o[1]).split(" "); s += JG.bub([p[0], p[1]]); }); }
+      return s;
+    },
+    note: function(a, u){ u.note = 1; return jgTxt(a[0], a[1], "♪", "jg-note", "middle"); },
+    flag: function(a, u){ u.flag = 1; return '<path class="jg-pole" d="M' + a[0] + " " + (a[1] + 10) + "v-20" + '"/><path class="jg-flag" d="M' + a[0] + " " + (a[1] - 10) + "l12 4l-12 4z" + '"/>'; },
+    dice: function(a, u){ u.dice = 1; return '<rect class="jg-dice" x="' + (a[0] - 9) + '" y="' + (a[1] - 9) + '" width="18" height="18" rx="3"/>' + [[-4, -4], [0, 0], [4, 4]].map(function(o){ return '<circle class="jg-dot" cx="' + (a[0] + o[0]) + '" cy="' + (a[1] + o[1]) + '" r="1.6"/>'; }).join(""); },
+    balloon: function(a, u){ u.balloon = 1; return '<path class="jg-string" d="M' + (a[0] + 3) + " " + (a[1] - 6) + "q4 -8 6 -12" + '"/><ellipse class="jg-balloon" cx="' + (a[0] + 10) + '" cy="' + (a[1] - 24) + '" rx="7" ry="8.5"/>'; },
+    clock: function(a, u){ u.clock = 1; return '<circle class="jg-clock" cx="' + a[0] + '" cy="' + a[1] + '" r="9"/><path class="jg-hand" d="M' + a[0] + " " + (a[1] - 6) + "V" + a[1] + "h4" + '"/>'; },
+    basket: function(a, u){ u.basket = 1; return '<rect class="jg-basket" x="' + (a[0] - 16) + '" y="' + (a[1] - 8) + '" width="32" height="16" rx="3"/>' + (a[2] ? jgTxt(a[0] + 22, a[1] + 4, a[2], "jg-lbl") : ""); },
+    card: function(a){ return '<rect class="jg-card" x="' + (a[0] - 7) + '" y="' + (a[1] - 9) + '" width="14" height="18" rx="2"/>'; },
+    light: function(a){ return '<rect class="jg-light" x="' + (a[0] - 6) + '" y="' + (a[1] - 15) + '" width="12" height="30" rx="4"/><circle class="jg-l1" cx="' + a[0] + '" cy="' + (a[1] - 8) + '" r="3"/><circle class="jg-l2" cx="' + a[0] + '" cy="' + a[1] + '" r="3"/><circle class="jg-l3" cx="' + a[0] + '" cy="' + (a[1] + 8) + '" r="3"/>'; },
+    wall: function(a){ return '<line class="jg-wall' + (a[4] ? " " + a[4] : "") + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '"/>'; },
+    zone: function(a){ return '<rect class="jg-zone" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '"/>' + (a[4] ? jgTxt(a[0] + a[2] / 2, a[1] + 14, a[4], "jg-lbl", "middle") : ""); },
+    line: function(a){ return '<line class="jg-line" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '"/>'; },
+    lanes: function(a){ return a[0].map(function(y){ return '<line class="jg-lane" x1="0" y1="' + y + '" x2="320" y2="' + y + '"/>'; }).join(""); },
+    river: function(a){ return '<rect class="jg-river" x="8" y="' + a[0] + '" width="304" height="' + a[1] + '"/><path class="jg-wave" d="M20 ' + (a[0] + a[1] / 2) + " q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" + '"/>'; },
+    ticks: function(a){ var s = "", st = (a[1] - a[0]) / (a[3] + 1); for (var i = 1; i <= a[3]; i++) s += '<path class="jg-tick" d="M' + jgR(a[0] + st * i) + " " + (a[2] - 6) + "v12" + '"/>'; return s; },
+    lbl: function(a){ return jgTxt(a[0], a[1], a[2], "jg-lbl", a[3] || "middle"); },
+    mk: function(a){ return '<g class="jg-mk"><circle cx="' + a[0] + '" cy="' + a[1] + '" r="8"/>' + jgTxt(a[0], a[1] + 0.5, a[2], "") + "</g>"; },
+    X: function(a){ return '<path class="jg-x" d="M' + (a[0] - 6) + " " + (a[1] - 6) + "l12 12m0 -12l-12 12" + '"/>'; },
+    star: function(a, u){ u.k = 1; var x = a[0], y = a[1]; return '<path class="jg-fg" d="M' + (x - 15) + " " + (y - 15) + "L" + x + " " + (y - 5) + "L" + (x + 15) + " " + (y - 15) + "M" + x + " " + (y - 8) + "V" + (y + 7) + "M" + (x - 12) + " " + (y + 19) + "L" + x + " " + (y + 7) + "L" + (x + 12) + " " + (y + 19) + '"/><circle class="jg-fgh" cx="' + x + '" cy="' + (y - 14) + '" r="6"/>'; },
+    bolet: function(a, u){ u.k = 1; return '<circle class="jg-fgh" cx="' + a[0] + '" cy="' + a[1] + '" r="12"/><path class="jg-knee" d="' + jgArc(a[0], a[1], 6, 200, 340) + '"/>'; },
+    medusa: function(a, u){ u.k = 1; var x = a[0], y = a[1]; return '<path class="jg-fg thin" d="M' + (x - 6) + " " + (y + 4) + "q-4 10 0 18M" + (x - 2) + " " + (y + 6) + "q3 9 0 18M" + (x + 2) + " " + (y + 6) + "q-3 9 0 18M" + (x + 6) + " " + (y + 4) + "q4 10 0 18" + '"/><circle class="jg-fgh" cx="' + x + '" cy="' + y + '" r="8"/>'; },
+    relay: function(a, u){
+      var y = a[0], n = a[1], t = a[2], x1 = a[3], obj = a[4], labels = a[5], s = "", fx = 16 + (n - 1) * 17;
+      for (var i = 0; i < n; i++) s += JG.k([16 + i * 17, y, t, labels && labels[n - 1 - i]], u);
+      var sx = fx + 12;
+      if (obj){ s += JG[obj]([fx + 16, y], u); sx = fx + 26; }
+      return s + JG.a(["M" + sx + " " + (y - 4) + "H" + x1], u) + JG.a(["M" + x1 + " " + (y + 5) + "H" + (sx + 2), "d"], u);
+    },
+    relayv: function(a, u){
+      var x = a[0], n = a[1], t = a[2], y1 = a[3], obj = a[4], s = "", fy = 176 - (n - 1) * 17;
+      if (obj === "sack"){ u.sack = 1; s += '<rect class="jg-sack" x="' + (x - 11) + '" y="' + (fy - 11) + '" width="22" height="22" rx="7"/>'; }
+      for (var i = 0; i < n; i++) s += JG.k([x, 176 - i * 17, t], u);
+      if (obj === "ball") s += JG.ball([x + 11, fy - 6], u);
+      return s + JG.cone([x, y1 - 6], u) + JG.a(["M" + (x - 5) + " " + (fy - 13) + "V" + (y1 + 6)], u) + JG.a(["M" + (x + 5) + " " + (y1 + 6) + "V" + (fy - 13), "d"], u);
+    },
+    track: function(a){
+      var s = '<rect class="jg-track" x="0" y="' + a[0] + '" width="320" height="' + a[1] + '"/>', n = a[2] || 1;
+      for (var i = 0; i <= n; i++) s += '<line class="jg-tlane" x1="0" y1="' + jgR(a[0] + a[1] * i / n) + '" x2="320" y2="' + jgR(a[0] + a[1] * i / n) + '"/>';
+      return s;
+    },
+    hurdle: function(a, u){ u.hurdle = 1; return '<line class="jg-hurdle" x1="' + a[0] + '" y1="' + (a[1] - 10) + '" x2="' + a[0] + '" y2="' + (a[1] + 10) + '"/>'; },
+    baton: function(a, u){ u.baton = 1; return '<line class="jg-baton" x1="' + (a[0] - 6) + '" y1="' + a[1] + '" x2="' + (a[0] + 6) + '" y2="' + a[1] + '"/>'; },
+    sand: function(a, u){ u.sand = 1; return '<rect class="jg-sand" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '" rx="3"/>' + (a[4] ? jgTxt(a[0] + a[2] / 2, a[1] + a[3] / 2 + 4, a[4], "jg-lbl", "middle") : ""); },
+    hbar: function(a, u){ u.hbar = 1; return '<line class="jg-hbar" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '"/><circle class="jg-stand" cx="' + a[0] + '" cy="' + a[1] + '" r="3.5"/><circle class="jg-stand" cx="' + a[2] + '" cy="' + a[3] + '" r="3.5"/>'; },
+    jav: function(a, u){ u.jav = 1; return '<line class="jg-jav" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '"/>'; },
+    ladder: function(a, u){
+      u.ladder = 1; var s = '<rect class="jg-ladder" x="' + a[0] + '" y="' + (a[1] - 11) + '" width="' + a[2] + '" height="22"/>';
+      for (var i = 1; i < a[3]; i++){ var x = jgR(a[0] + a[2] * i / a[3]); s += '<line class="jg-ladder" x1="' + x + '" y1="' + (a[1] - 11) + '" x2="' + x + '" y2="' + (a[1] + 11) + '"/>'; }
+      return s;
+    },
+    pike: function(a, u){ u.pike = 1; return '<line class="jg-pike" x1="' + a[0] + '" y1="' + (a[1] - 10) + '" x2="' + a[0] + '" y2="' + (a[1] + 10) + '"/>'; },
+    mball: function(a, u){ u.mball = 1; return '<circle class="jg-mball" cx="' + a[0] + '" cy="' + a[1] + '" r="6"/>'; },
+    baby: function(a, u){ u.baby = 1; return '<circle class="jg-baby" cx="' + a[0] + '" cy="' + a[1] + '" r="4.5"/>'; },
+    hop: function(a){
+      var x = a[0], y = a[1], s = 21, rows = [[0], [0], [-1, 1], [0], [-1, 1], [0]], n = 0, out = "";
+      rows.forEach(function(r, j){
+        var top = y - (j + 1) * s;
+        r.forEach(function(c){ n++; var bx = c === 0 ? x - s / 2 : c < 0 ? x - s : x; out += '<rect class="jg-hop" x="' + jgR(bx) + '" y="' + top + '" width="' + s + '" height="' + s + '"/>' + jgTxt(jgR(bx + s / 2), top + s / 2 + 4, n, "jg-hopn", "middle"); });
+      });
+      var ty = y - rows.length * s;
+      return out + '<path class="jg-hop" d="M' + (x - s) + " " + ty + "a" + s + " " + s + " 0 0 1 " + (2 * s) + ' 0z"/>' + jgTxt(x, ty - 5, "cel", "jg-hopn", "middle");
+    }
+  };
+  function bgFor(medi){
+    if (medi === "aigua") return '<rect width="320" height="190" fill="var(--deck)"/><rect width="320" height="150" fill="var(--pool)"/><path d="M0 150H320" class="jg-edge"/>' + jgTxt(312, 180, "BORD", "jg-bord", "end");
+    return '<rect width="320" height="190" fill="var(--surface-2)"/><rect class="jg-court" x="8" y="8" width="304" height="174" rx="4"/>';
+  }
+  function drawGame(gm){
+    var u = {}, body = gm.d.map(function(op){ var f = JG[op[0]]; return f ? f(op.slice(1), u) : ""; }).join("");
+    var svg = '<svg viewBox="0 0 320 190" role="img" aria-label="Esquema: ' + esc(gm.n) + ', vist des de dalt">' + bgFor(MEDI) + body + "</svg>";
+    return {svg:svg, used:u};
+  }
+  var SW = {
+    k:["-8 -8 16 16", function(u){ return JG.k([0, 0], u); }],
+    kx:["-8 -8 16 16", function(u){ return JG.k([0, 0, "x"], u); }],
+    ka:["-8 -8 16 16", function(u){ return JG.k([0, 0, "a"], u); }],
+    kb:["-8 -8 16 16", function(u){ return JG.k([0, 0, "b"], u); }],
+    kl:["-8 -8 16 16", function(u){ return JG.k([0, 0, "l"], u); }],
+    kc:["-8 -8 16 24", function(u){ return JG.k([0, 0, "c"], u); }],
+    T:["-10 -10 20 20", function(u){ return JG.T([0, 0], u); }],
+    a:["0 -6 22 12", function(){ return jgArrow("M2 0H15"); }],
+    ad:["0 -6 22 12", function(){ return jgArrow("M2 0H15", "d"); }],
+    ab:["0 -6 22 12", function(){ return jgArrow("M2 0H15", "b"); }],
+    ball:["-7 -7 14 14", function(u){ return JG.ball([0, 0], u); }],
+    cone:["-8 -8 16 16", function(u){ return JG.cone([0, 1], u); }],
+    hoop:["-10 -10 20 20", function(u){ return JG.hoop([0, 0, 7], u); }],
+    ring2:["-8 -8 16 16", function(u){ return JG.ring2([0, 0], u); }],
+    board:["-8 -10 16 20", function(u){ return JG.board([0, 0], u); }],
+    noodle:["-14 -6 28 12", function(u){ return JG.noodle([-10, 0, 10, 0], u); }],
+    mat:["-11 -8 22 16", function(u){ return JG.mat([-9, -6, 18, 12], u); }],
+    bench:["-11 -6 22 12", function(u){ return JG.bench([-10, -4, 20, 8], u); }],
+    bars:["-11 -8 22 16", function(u){ return JG.bars([-10, -7, 20, 14], u); }],
+    rope:["-12 -6 24 12", function(u){ return JG.rope(["M-10 0q5 -5 10 0t10 0"], u); }],
+    pin:["-7 -7 14 14", function(u){ return JG.pin([0, 0], u); }],
+    target:["-10 -10 20 20", function(u){ return JG.target([0, 0, 9], u); }],
+    flag:["-6 -12 20 24", function(u){ return JG.flag([0, 0], u); }],
+    balloon:["-2 -36 24 34", function(u){ return JG.balloon([0, 0], u); }],
+    dice:["-10 -10 20 20", function(u){ return JG.dice([0, 0], u); }],
+    clock:["-10 -10 20 20", function(u){ return JG.clock([0, 0], u); }],
+    sack:["-12 -12 24 24", function(u){ return '<rect class="jg-sack" x="-11" y="-11" width="22" height="22" rx="7"/>'; }],
+    note:["-10 -16 20 20", function(u){ return JG.note([0, 0], u); }],
+    hurdle:["-8 -12 16 24", function(u){ return JG.hurdle([0, 0], u); }],
+    baton:["-9 -6 18 12", function(u){ return JG.baton([0, 0], u); }],
+    sand:["-11 -8 22 16", function(u){ return JG.sand([-10, -7, 20, 14], u); }],
+    hbar:["-13 -6 26 12", function(u){ return JG.hbar([-10, 0, 10, 0], u); }],
+    jav:["-13 -6 26 12", function(u){ return JG.jav([-10, 4, 10, -4], u); }],
+    ladder:["-13 -12 26 24", function(u){ return JG.ladder([-12, 0, 24, 3], u); }],
+    pike:["-8 -12 16 24", function(u){ return JG.pike([0, 0], u); }],
+    mball:["-8 -8 16 16", function(u){ return JG.mball([0, 0], u); }],
+    baby:["-6 -6 12 12", function(u){ return JG.baby([0, 0], u); }]
+  };
+  var LEG = {k:"Infant", kx:"Qui para", ka:"Equip A", kb:"Equip B", kl:"Guia", kc:"Infant amb cua", T:"Tècnic", a:"Desplaçament", ad:"Tornada", ab:"Pilota o objecte", ball:"Pilota", cone:"Con", hoop:"Cèrcol", ring2:"Anella o marca", board:"Planxa", noodle:"Xurro", mat:"Matalàs", bench:"Banc", bars:"Espatllera", rope:"Corda", pin:"Bitlla", target:"Diana", flag:"Mocador o estació", balloon:"Globus", dice:"Dau", clock:"Rellotge", sack:"Sac", note:"Música", hurdle:"Tanca", baton:"Testimoni", sand:"Sorral", hbar:"Goma o llistó", jav:"Javelina d’escuma", ladder:"Escala d’agilitat", pike:"Pica a terra", mball:"Pilota medicinal", baby:"Nadó"};
+  Object.keys(LEG_PAGE).forEach(function(k){ LEG[k] = LEG_PAGE[k]; });
+  function legend(gm, used){
+    return Object.keys(SW).filter(function(k){ return used[k]; }).map(function(k){
+      var s = SW[k];
+      return '<span><svg viewBox="' + s[0] + '" aria-hidden="true">' + s[1]({}) + "</svg>" + esc(gm.lg[k] || LEG[k]) + "</span>";
+    }).join("");
+  }
+  document.body.insertAdjacentHTML("beforeend", '<svg class="jg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+    '<marker id="jg-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="jg-ahp" d="M0 0L10 5L0 10z"/></marker>' +
+    '<marker id="jg-ahb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="jg-ahpb" d="M0 0L10 5L0 10z"/></marker></defs></svg>');
+
+  /* ---------- Filtres ---------- */
+  function jnorm(t){ return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " "); }
+  GAMES.forEach(function(gm){ gm._n = jnorm([gm.n, gm.m, gm.c, gm.v, gm.k].join(" ")); });
+  var FG = [
+    {k:"s", lab:typeof S_LABEL !== "undefined" ? S_LABEL : "Edat", opts:STAGES, fmt:typeof S_FMT === "function" ? S_FMT : function(v){ return STAGES[v] + " anys"; }, get:function(gm){ return gm.s; }},
+    {k:"o", lab:OBJ_LABEL, opts:OBJ, get:function(gm){ return gm.o; }},
+    {k:"g", lab:"Agrupament", opts:AGR, get:function(gm){ return [gm.g]; }, x:1},
+    {k:"i", lab:"Intensitat", opts:INT, get:function(gm){ return [String(gm.i)]; }, x:1},
+    {k:"e", lab:LLOC_LABEL, opts:LLOC, get:function(gm){ return [gm.e]; }, x:1},
+    {k:"m", lab:"Material", opts:{sense:"Sense material", amb:"Amb material"}, get:function(gm){ return [gm.mat]; }, x:1}
+  ];
+  if (typeof PARTS !== "undefined") FG.splice(2, 0, {k:"p", lab:"Part de la sessió", opts:PARTS, get:function(gm){ return gm.pt; }, x:1});
+  var state = {q:""};
+  FG.forEach(function(f){ state[f.k] = []; });
+  var fbox = document.getElementById("filters");
+  fbox.innerHTML =
+    '<div class="jf-top"><label class="jf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>' +
+    '<input id="jf-q" type="search" placeholder="Cerca per nom, material o paraula…" autocomplete="off" spellcheck="false" aria-label="Cerca dins del banc"></label>' +
+    '<button type="button" class="jf-btn" id="jf-more" aria-expanded="false" aria-controls="jf-extra">Més filtres <span class="jf-n" id="jf-n" hidden></span></button></div>' +
+    FG.filter(function(f){ return !f.x; }).map(frow).join("") +
+    '<div class="jf-extra" id="jf-extra" hidden>' + FG.filter(function(f){ return f.x; }).map(frow).join("") + "</div>" +
+    '<div class="jf-bar"><p class="count" id="count" aria-live="polite"></p><div class="jf-acts">' +
+    '<button type="button" class="jf-btn" id="jf-rand">' + (typeof ITEM_W !== "undefined" ? ITEM_W[2] : "Un joc a l’atzar") + '</button><button type="button" class="jf-btn" id="jf-clear" hidden>Neteja els filtres</button></div></div>';
+  function frow(f){
+    return '<div class="frow" role="group" aria-label="Filtra per ' + f.lab.toLowerCase() + '"><span class="label">' + f.lab + "</span>" +
+      Object.keys(f.opts).map(function(v){
+        return '<button type="button" class="fchip" data-g="' + f.k + '" data-v="' + v + '" aria-pressed="false">' + (f.fmt ? f.fmt(v) : f.opts[v]) + ' <span class="fc"></span></button>';
+      }).join("") + "</div>";
+  }
+  function passes(gm, skip){
+    if (state.q){ var ws = jnorm(state.q).split(/\s+/); for (var i = 0; i < ws.length; i++) if (ws[i] && gm._n.indexOf(ws[i]) < 0) return false; }
+    for (var j = 0; j < FG.length; j++){
+      var f = FG[j], sel = state[f.k];
+      if (f.k === skip || !sel.length) continue;
+      if (!f.get(gm).some(function(v){ return sel.indexOf(v) > -1; })) return false;
+    }
+    return true;
+  }
+  function nActive(extraOnly){ return FG.reduce(function(n, f){ return n + (extraOnly && !f.x ? 0 : state[f.k].length); }, 0) + (!extraOnly && state.q ? 1 : 0); }
+  fbox.addEventListener("click", function(e){
+    var b = e.target.closest(".fchip");
+    if (b){ var sel = state[b.getAttribute("data-g")], v = b.getAttribute("data-v"), i = sel.indexOf(v); if (i > -1) sel.splice(i, 1); else sel.push(v); refresh(); }
+  });
+  var qIn = document.getElementById("jf-q");
+  qIn.addEventListener("input", function(){ state.q = qIn.value.trim(); refresh(); });
+  var moreBtn = document.getElementById("jf-more"), jfExtra = document.getElementById("jf-extra");
+  moreBtn.addEventListener("click", function(){ var open = jfExtra.hidden; jfExtra.hidden = !open; moreBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  function clearFilters(){ state.q = ""; qIn.value = ""; FG.forEach(function(f){ state[f.k] = []; }); refresh(); }
+  document.getElementById("jf-clear").addEventListener("click", clearFilters);
+  document.getElementById("jf-rand").addEventListener("click", function(){
+    var cards = document.querySelectorAll("#games .game"); if (!cards.length) return;
+    var el = cards[Math.floor(Math.random() * cards.length)];
+    el.scrollIntoView({behavior:reduce ? "auto" : "smooth", block:"center"});
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  });
+  var dots = function(n){ return '<span class="jg-int" aria-label="Intensitat ' + INT[n].toLowerCase() + '">' + [1, 2, 3].map(function(i){ return "<i" + (i <= n ? ' class="on"' : "") + "></i>"; }).join("") + "</span>"; };
+  var DRAWN = GAMES.map(drawGame);
+  function card(gm){
+    var i = GAMES.indexOf(gm), dg = DRAWN[i];
+    return '<article class="game" id="joc-' + i + '">' +
+      '<figure class="jg-fig">' + dg.svg + '<figcaption class="jg-leg">' + legend(gm, dg.used) + "</figcaption></figure>" +
+      (gm.cap ? '<p class="jg-cap">' + esc(gm.cap) + "</p>" : "") +
+      '<div class="game-tags">' +
+      gm.s.map(function(s){ return '<span class="stg ' + s + '">' + STAGES[s] + "</span>"; }).join("") +
+      gm.o.map(function(o){ return '<span class="obj">' + OBJ[o] + "</span>"; }).join("") +
+      "</div><h3>" + esc(gm.n) + "</h3>" +
+      '<p class="jg-meta"><span>' + AGR[gm.g] + "</span><span>" + dots(gm.i) + INT[gm.i] + "</span>" + (gm.e ? "<span>" + LLOC[gm.e] + "</span>" : "") + (gm.pt.length && typeof PARTS !== "undefined" ? "<span>" + gm.pt.map(function(p){ return PARTS[p]; }).join(" · ") + "</span>" : "") + "</p>" +
+      '<p><span class="lbl">Material</span>' + esc(gm.m) + "</p>" +
+      "<p>" + esc(gm.c) + "</p>" +
+      '<p><span class="lbl">Variants</span>' + esc(gm.v) + "</p>" +
+      '<p class="key"><span class="lbl">Clau</span>' + esc(gm.k) + "</p></article>";
+  }
+  function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  var IW = typeof ITEM_W !== "undefined" ? ITEM_W : ["joc", "jocs"];
+  function refresh(){
+    fbox.querySelectorAll(".fchip").forEach(function(b){
+      var g = b.getAttribute("data-g"), v = b.getAttribute("data-v"), f = FG.filter(function(x){ return x.k === g; })[0];
+      var on = state[g].indexOf(v) > -1, n = GAMES.filter(function(gm){ return passes(gm, g) && f.get(gm).indexOf(v) > -1; }).length;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector(".fc").textContent = n;
+      b.classList.toggle("zero", !n && !on);
+    });
+    var list = GAMES.filter(function(gm){ return passes(gm); });
+    document.getElementById("games").innerHTML = list.map(card).join("") ||
+      '<div class="empty">' + (typeof ITEM_W !== "undefined" ? ITEM_W[3] : "Cap joc") + ' no compleix tots els filtres alhora. <button type="button" class="jf-btn" onclick="document.getElementById(\'jf-clear\').click()">Neteja els filtres</button></div>';
+    var na = nActive(false), nx = nActive(true), jn = document.getElementById("jf-n");
+    jn.hidden = !nx; jn.textContent = nx;
+    document.getElementById("jf-clear").hidden = !na;
+    document.getElementById("count").textContent = (list.length === 1 ? "Es mostra 1 " + IW[0] + " de " : "Es mostren " + list.length + " " + IW[1] + " de ") + GAMES.length + (na ? " · " + na + (na === 1 ? " filtre actiu" : " filtres actius") : "") + ".";
+  }
+  refresh();
+
+  /* ================= ESTRUCTURA D'APP ================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var POPK = Object.keys(POPS);
+  function popBadge(k){ return '<span class="pbadge p-' + k + '">' + POPS[k].n + "</span>"; }
+
+  /* --- Tema clar / fosc --- */
+  var themeBtn = $("theme-btn");
+  function isDark(){ var t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function syncTheme(){
+    var d = isDark(), label = d ? "Canvia al tema clar" : "Canvia al tema fosc";
+    themeBtn.querySelector(".i-moon").hidden = d; themeBtn.querySelector(".i-sun").hidden = !d;
+    themeBtn.setAttribute("aria-label", label); themeBtn.title = label;
+  }
+  themeBtn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("aigua-tema", next); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  /* --- Menú lateral en mòbil --- */
+  var side = $("side"), scrim = $("scrim"), menuBtn = $("menu-btn");
+  function openDrawer(){ side.classList.add("open"); scrim.hidden = false; menuBtn.setAttribute("aria-expanded", "true"); }
+  function closeDrawer(){ side.classList.remove("open"); scrim.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); }
+  menuBtn.addEventListener("click", function(){ side.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  $("tb-menu").addEventListener("click", function(){ side.classList.contains("open") ? closeDrawer() : openDrawer(); });
+  scrim.addEventListener("click", closeDrawer);
+  side.addEventListener("click", function(e){ if (e.target.closest("a")) closeDrawer(); });
+
+  /* --- Fitxes de poblacions --- */
+  function ptile(k){
+    var p = POPS[k];
+    return '<a class="ptile p-' + k + '" href="#' + p.sec + '"><span class="ptop">' + p.sub + "</span><b>" + p.n + "</b><span>" + p.obj + '</span><span class="pfoot">' + (p.temp !== "—" ? p.temp.replace(/ \[.*\]/, "") + " · " : "") + p.dur.replace(/ \[.*\]/, "") + "</span></a>";
+  }
+  $("ptiles").innerHTML = POPK.map(ptile).join("");
+  $("ptiles2").innerHTML = POPK.map(ptile).join("");
+
+  /* --- Comparativa --- */
+  var CMP = [["temp","Temperatura de l’aigua"],["dur","Durada"],["freq","Freqüència"],["int","Intensitat"],["obj","Objectiu principal"],["prec","Precaució clau"]];
+  $("cmpp").innerHTML = "<thead><tr><th></th>" + POPK.map(function(k){ return '<th><a href="#' + POPS[k].sec + '">' + popBadge(k) + "</a></th>"; }).join("") + "</tr></thead><tbody>" +
+    CMP.map(function(r){ return "<tr><th>" + r[1] + "</th>" + POPK.map(function(k){ return "<td>" + POPS[k][r[0]] + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+
+  /* --- Escala de temperatures --- */
+  (function(){
+    var LO = 26, HI = 35, pc = function(v){ return ((v - LO) / (HI - LO) * 100).toFixed(1) + "%"; };
+    var rows = [
+      ["nad","Nadons","Apunts",32.5,34],
+      ["gg","Gent gran","Apunts",29,31],
+      ["emb","Embarassades","Programes estudiats [4, 6]",28,30],
+      ["gg","Artrosi avançada","Per sobre de 28 °C",28,HI,"soft"]
+    ];
+    var html = rows.map(function(r){
+      return '<div class="trow"><div class="tlab"><b>' + r[1] + "</b><span>" + r[2] + '</span></div><div class="ttrack t2"><span class="tbar2 p-' + r[0] + (r[5] ? " soft" : "") + '" style="left:' + pc(r[3]) + ";width:calc(" + pc(r[4]) + " - " + pc(r[3]) + ')"></span></div></div>';
+    }).join("");
+    var ticks = ""; for (var t = LO; t <= HI; t++) ticks += '<span style="left:' + pc(t) + '">' + t + "°</span>";
+    html += '<div class="trow taxis-row"><div></div><div class="taxis t2">' + ticks + "</div></div>";
+    $("tscale").innerHTML = html;
+    $("tscale").style.setProperty("--m28", pc(28));
+  })();
+
+  /* --- Tipus de sessió amb esquema --- */
+  var STYPES = [
+    ["Massiva","Cada alumne fa la tasca individualment, tots alhora.",[["ks",[[60,40],[120,60],[190,40],[260,70],[90,110],[170,120],[240,130]]],["a","M72 40h30"],["a","M132 60h30"],["a","M202 40h30"],["a","M102 110h30"],["T",160,170]]],
+    ["Per estacions","Per llocs de treball; els grups roten.",[["zone",10,10,140,60,"1"],["zone",170,10,140,60,"2"],["zone",10,80,140,60,"3"],["zone",170,80,140,60,"4"],["ks",[[60,44],[90,44]]],["ks",[[220,44],[250,44]]],["ks",[[60,114],[90,114]]],["ks",[[220,114],[250,114]]],["rot",160,75,30]]],
+    ["Per circuits","Es segueix un circuit predeterminat.",[["cone",40,30],["cone",280,30],["cone",280,120],["cone",40,120],["a","M56 28H266"],["a","M282 44V106"],["a","M266 124H56"],["a","M38 106V44"],["ks",[[120,28],[282,76],[200,124]]]]],
+    ["Per subgrups","Grups amb tasques diferents segons les necessitats.",[["line",160,10,160,140],["ks",[[60,50],[100,50],[80,90]],"a"],["noodle",60,110,100,110],["ks",[[220,50],[260,50],[240,90]],"b"],["board",240,116]]],
+    ["Combinada","Segons el moment de la sessió, una organització o una altra.",[["ring",80,75,34,5],["line",160,10,160,140],["ks",[[210,40],[260,70],[220,110]]],["a","M222 40h30"],["lbl",80,128,"inici"],["lbl",240,140,"part principal"]]],
+    ["Individualitzada","Ideal per a grups petits: tasques adaptades a cada alumne.",[["k",80,60],["noodle",70,82,100,82],["k",160,60],["board",176,60],["k",240,60],["mball",256,60],["T",160,170],["a","M150 160 L90 76","d"],["a","M168 160 L236 76","d"]]]
+  ];
+  $("stypes").innerHTML = STYPES.map(function(t){
+    var dg = drawGame({n:t[0], d:t[2], lg:{}});
+    return '<article class="stype"><div class="stype-fig">' + dg.svg + "</div><b>" + t[0] + "</b><span>" + t[1] + "</span></article>";
+  }).join("");
+
+  /* --- Il·lustració de l'inici --- */
+  $("hero-pool").innerHTML = drawGame({n:"Aigua per a tothom", lg:{}, d:[
+    ["lanes",[100]],
+    ["k",56,50,"l"],["baby",72,50],
+    ["k",130,36],["a","M142 36h36"],
+    ["noodle",214,34,254,34],["noodle",214,74,254,74],["star",234,56],
+    ["k",286,40,"a"],
+    ["ks",[[60,128],[100,128],[140,128]],"b"],["note",170,122],
+    ["mball",218,128],["k",232,128],["k",272,124],["noodle",262,138,284,138]
+  ]}).svg;
+
+  /* --- Pestanyes internes de cada població --- */
+  var SUBS = [["carac","Característiques"],["treball","Com treballar-hi"],["sessio","Sessió tipus"],["act","Activitats"]];
+  document.querySelectorAll("section.pop").forEach(function(sec){
+    var k = sec.getAttribute("data-pop"), tabs = sec.querySelector(".subtabs");
+    tabs.innerHTML = SUBS.map(function(s, i){
+      var n = s[0] === "act" ? '<small>' + GAMES.filter(function(gm){ return gm.s.indexOf(k) > -1; }).length + "</small>" : "";
+      return '<button type="button" class="subtab" role="tab" data-sub="' + s[0] + '" aria-selected="' + (i ? "false" : "true") + '">' + s[1] + n + "</button>";
+    }).join("");
+    tabs.addEventListener("click", function(e){ var b = e.target.closest(".subtab"); if (b) setSub(sec, b.getAttribute("data-sub")); });
+    sec.querySelector(".psess").innerHTML = sessHTML(k);
+    sec.querySelector(".pacts").innerHTML = actsHTML(k);
+    setSub(sec, "carac");
+  });
+  function setSub(sec, sub){
+    sec.querySelectorAll(".subtab").forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-sub") === sub ? "true" : "false"); });
+    sec.querySelectorAll(".subpanel").forEach(function(p){ p.hidden = p.getAttribute("data-sub") !== sub; });
+  }
+  function partsBar(k){
+    var p = POPS[k], tot = p.parts.reduce(function(a, x){ return a + x.m; }, 0);
+    return '<div class="sbar">' + p.parts.map(function(x, i){ return '<div class="sb' + (x.k === "esc" ? 1 : x.k === "cal" ? 3 : x.o ? 4 : 2) + '" style="--w:' + x.m + '"><b>' + x.t + "</b><span>" + x.m + " min</span></div>"; }).join("") + "</div>" +
+      '<p class="aq-note">Total aproximat: ' + tot + " minuts.</p>";
+  }
+  function factsHTML(k){
+    var p = POPS[k];
+    return '<div class="facts">' + [["Temperatura", p.temp],["Durada", p.dur],["Freqüència", p.freq],["Intensitat", p.int]].map(function(f){ return "<div><b>" + f[1] + "</b><span>" + f[0] + "</span></div>"; }).join("") + "</div>";
+  }
+  function sessHTML(k){
+    var p = POPS[k];
+    return factsHTML(k) + partsBar(k) +
+      '<ol class="parts">' + p.parts.map(function(x){ return "<li><b>" + x.t + " · " + x.m + " min</b><p>" + x.d + "</p></li>"; }).join("") + "</ol>" +
+      '<div class="callout"><h3>A tenir en compte</h3><ul class="aq-list">' + p.warn.map(function(w){ return "<li>" + w + "</li>"; }).join("") + "</ul></div>" +
+      '<p class="btns"><a class="btn primary" href="#dissenya" data-plan="' + k + '">Planifica una sessió per a ' + p.n.toLowerCase() + "</a></p>";
+  }
+  function actsHTML(k){
+    var list = GAMES.filter(function(gm){ return gm.s.indexOf(k) > -1; });
+    return '<ul class="alist">' + list.map(function(gm){
+      return '<li><a href="#activitats" data-game="' + GAMES.indexOf(gm) + '"><b>' + esc(gm.n) + "</b><span>" + gm.o.map(function(o){ return OBJ[o]; }).join(" · ") + " — " + gm.pt.map(function(x){ return PARTS[x]; }).join(", ") + "</span></a></li>";
+    }).join("") + "</ul>" +
+      '<p class="btns"><a class="btn" href="#activitats" data-filterpop="' + k + '">Obre el banc filtrat per ' + POPS[k].n.toLowerCase() + "</a></p>";
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-plan]"); if (a){ planPop = a.getAttribute("data-plan"); renderPlan(); }
+    var f = e.target.closest("[data-filterpop]"); if (f){ clearFilters(); state.s = [f.getAttribute("data-filterpop")]; refresh(); }
+    var g = e.target.closest("a[data-game]"); if (g){ e.preventDefault(); goGame(+g.getAttribute("data-game")); }
+  });
+  function goGame(i){
+    clearFilters();
+    show("activitats");
+    if (location.hash !== "#activitats") history.pushState(null, "", "#activitats");
+    var el = $("joc-" + i); if (!el) return;
+    el.scrollIntoView({block:"center"});
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+
+  /* --- Planificador de sessions --- */
+  var planPop = "gg", PLAN = {};
+  function pick(k, part, exclude){
+    var o = part.o, pool = GAMES.filter(function(gm){ return gm.s.indexOf(k) > -1 && gm.pt.indexOf(part.k) > -1 && (!o || gm.o.indexOf(o) > -1) && exclude.indexOf(GAMES.indexOf(gm)) < 0; });
+    if (!pool.length) pool = GAMES.filter(function(gm){ return gm.s.indexOf(k) > -1 && (!o || gm.o.indexOf(o) > -1) && exclude.indexOf(GAMES.indexOf(gm)) < 0; });
+    return pool.length ? GAMES.indexOf(pool[Math.floor(Math.random() * pool.length)]) : -1;
+  }
+  function newPlan(k){
+    var used = [], plan = POPS[k].parts.map(function(part){
+      var n = part.k === "pri" && !part.o ? 3 : 1, arr = [];
+      for (var i = 0; i < n; i++){ var g = pick(k, part, used); if (g > -1){ arr.push(g); used.push(g); } }
+      return arr;
+    });
+    return plan;
+  }
+  $("pl-pick").innerHTML = POPK.map(function(k){ return '<button type="button" class="pl-b p-' + k + '" data-k="' + k + '" aria-pressed="false">' + POPS[k].n + "</button>"; }).join("");
+  $("pl-pick").addEventListener("click", function(e){ var b = e.target.closest(".pl-b"); if (b){ planPop = b.getAttribute("data-k"); renderPlan(); } });
+  function renderPlan(){
+    var k = planPop, p = POPS[k];
+    if (!PLAN[k]) PLAN[k] = newPlan(k);
+    document.querySelectorAll(".pl-b").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false"); });
+    var plan = PLAN[k], all = [].concat.apply([], plan);
+    var html = '<div class="plan" id="plan-print"><div class="plan-head"><div><div class="label">Sessió per a</div><h3>' + p.n + ' <small>' + p.sub + "</small></h3></div>" +
+      '<div class="plan-acts"><button type="button" class="jf-btn" id="pl-new">Nova proposta</button><button type="button" class="jf-btn" id="pl-print">Imprimeix</button></div></div>' +
+      factsHTML(k) + partsBar(k) +
+      p.parts.map(function(part, pi){
+        var opts = GAMES.map(function(gm, i){ return gm.s.indexOf(k) > -1 && all.indexOf(i) < 0 ? '<option value="' + i + '">' + esc(gm.n) + "</option>" : ""; }).join("");
+        return '<div class="plan-part"><h4><span class="pnum">' + (pi + 1) + "</span>" + part.t + " <small>" + part.m + " min</small></h4><p class=\"muted\">" + part.d + "</p>" +
+          '<ul class="plan-list">' + plan[pi].map(function(gi, j){
+            var gm = GAMES[gi];
+            return '<li><div class="pl-fig">' + DRAWN[gi].svg + '</div><div class="pl-txt"><b>' + esc(gm.n) + "</b><span>" + esc(gm.c) + '</span><span class="pl-meta">Material: ' + esc(gm.m) + " · Clau: " + esc(gm.k) + '</span></div><div class="pl-ctl"><button type="button" class="ibtn2" data-swap="' + pi + "," + j + '" title="Canvia per una altra">↻</button><button type="button" class="ibtn2" data-del="' + pi + "," + j + '" title="Treu-la">✕</button></div></li>';
+          }).join("") + "</ul>" +
+          (opts ? '<label class="pl-add"><span>+ Afegeix una activitat</span><select data-add="' + pi + '"><option value="">Tria…</option>' + opts + "</select></label>" : "") + "</div>";
+      }).join("") +
+      '<div class="callout"><h3>A tenir en compte</h3><ul class="aq-list">' + p.warn.map(function(w){ return "<li>" + w + "</li>"; }).join("") + "</ul></div>" +
+      '<p class="src">Les referències entre claudàtors remeten a <a href="#fonts">Fonts</a>.</p></div>';
+    $("planner").innerHTML = html;
+  }
+  $("planner").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var plan = PLAN[planPop];
+    if (b.id === "pl-new"){ PLAN[planPop] = newPlan(planPop); renderPlan(); return; }
+    if (b.id === "pl-print"){ document.body.classList.add("printing-plan"); window.print(); setTimeout(function(){ document.body.classList.remove("printing-plan"); }, 500); return; }
+    var sw = b.getAttribute("data-swap"), dl = b.getAttribute("data-del");
+    if (sw){ var s = sw.split(","), part = POPS[planPop].parts[+s[0]], g = pick(planPop, part, [].concat.apply([], plan)); if (g > -1) plan[+s[0]][+s[1]] = g; renderPlan(); }
+    if (dl){ var d = dl.split(","); plan[+d[0]].splice(+d[1], 1); renderPlan(); }
+  });
+  $("planner").addEventListener("change", function(e){
+    var s = e.target.closest("select[data-add]"); if (!s || !s.value) return;
+    PLAN[planPop][+s.getAttribute("data-add")].push(+s.value); renderPlan();
+  });
+  window.addEventListener("afterprint", function(){ document.body.classList.remove("printing-plan"); });
+
+  /* --- Vistes (rutes amb #) --- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  var IDS = sections.map(function(s){ return s.id; });
+  var POPSEC = {}; POPK.forEach(function(k){ POPSEC[POPS[k].sec] = k; });
+  function show(id){
+    sections.forEach(function(s){ s.hidden = s.id !== id; });
+    side.querySelectorAll("a").forEach(function(a){ if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    var tk = POPSEC[id] ? "poblacions" : id;
+    document.querySelectorAll(".tabbar [data-k]").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-k") === tk); });
+    if (id === "dissenya") renderPlan();
+  }
+  function route(){
+    var id = location.hash.slice(1);
+    if (IDS.indexOf(id) < 0) id = "inici";
+    show(id);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* --- Cerca --- */
+  function norm(t){ return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " "); }
+  var INDEX = [];
+  sections.forEach(function(sec){
+    var title = sec.querySelector("h1, h2"); title = title ? title.textContent : sec.id;
+    sec.querySelectorAll("h3, h4, li, p, dt, td, .evc b, .benc h3").forEach(function(el){
+      if (el.closest("#games, #planner, #filters, .alist, .ptiles, .stypes, #cmpp thead")) return;
+      var t = el.textContent.replace(/\s+/g, " ").trim(); if (t.length < 3) return;
+      var sp = el.closest(".subpanel");
+      INDEX.push({t:t.length > 90 ? t.slice(0, 90) + "…" : t, n:norm(t), path:title, sec:sec.id, sub:sp ? sp.getAttribute("data-sub") : null, el:el});
+    });
+  });
+  GAMES.forEach(function(gm, i){ INDEX.push({t:gm.n, n:norm(gm.n + " " + gm.c + " " + gm.m + " " + gm.s.map(function(s){ return STAGES[s]; }).join(" ")), path:"Banc d’activitats · " + gm.s.map(function(s){ return STAGES[s]; }).join(", "), game:i, title:true}); });
+  var sov = $("sov"), sq = $("sq"), sres = $("sres"), last = [];
+  function openSearch(){ sov.hidden = false; sq.value = ""; doSearch(); setTimeout(function(){ sq.focus(); }, 30); }
+  function closeSearch(){ sov.hidden = true; }
+  function doSearch(){
+    var ws = norm(sq.value).split(/\s+/).filter(function(w){ return w.length > 1; });
+    if (!ws.length){ sres.innerHTML = ""; $("scount").textContent = "Escriu una paraula: per exemple, temperatura, xurro, watsu o equilibri."; last = []; return; }
+    last = INDEX.filter(function(it){ return ws.every(function(w){ return it.n.indexOf(w) > -1; }); }).sort(function(a, b){ return (b.game != null) - (a.game != null); }).slice(0, 40);
+    $("scount").textContent = last.length ? last.length + (last.length === 1 ? " resultat" : " resultats") : "Cap resultat.";
+    sres.innerHTML = last.map(function(it, i){ return '<li><a href="#" data-i="' + i + '"><span class="rp">' + esc(it.path) + '</span><span class="rt">' + esc(it.t) + "</span></a></li>"; }).join("");
+  }
+  sq.addEventListener("input", doSearch);
+  sq.addEventListener("keydown", function(e){ if (e.key === "Enter" && last.length){ e.preventDefault(); goResult(last[0]); } });
+  sres.addEventListener("click", function(e){ var a = e.target.closest("a[data-i]"); if (a){ e.preventDefault(); goResult(last[+a.getAttribute("data-i")]); } });
+  function goResult(it){
+    closeSearch();
+    if (it.game != null){ goGame(it.game); return; }
+    if (location.hash !== "#" + it.sec) history.pushState(null, "", "#" + it.sec);
+    show(it.sec);
+    if (it.sub){ var sec = $(it.sec); setSub(sec, it.sub); }
+    it.el.scrollIntoView({block:"center"});
+    it.el.classList.remove("flash"); void it.el.offsetWidth; it.el.classList.add("flash");
+  }
+  $("q-trigger").addEventListener("click", openSearch);
+  $("sclose").addEventListener("click", closeSearch);
+  sov.addEventListener("click", function(e){ if (e.target === sov) closeSearch(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ closeSearch(); closeDrawer(); return; }
+    var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+    if (e.key === "/" && !typing && sov.hidden){ e.preventDefault(); openSearch(); }
+  });
+
+  $("tile-act").textContent = GAMES.length + " activitats amb esquema, filtrables per població, objectiu i part de la sessió.";
+  route();
+})();
+</script>
+</body>
+</html>
